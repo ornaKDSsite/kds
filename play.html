@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play Hebrew Game - Morah Orna Hebrew Class</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .game-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .game-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .game-title {
+      font-size: 1.5rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+    .game-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .prompt-text {
+      color: #64748b;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .card-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .card-display {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      min-width: 160px;
+      max-width: 90%;
+      min-height: 130px;
+      padding: 16px 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card-display:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.15);
+    }
+    .card-display.small-text {
+      font-size: 1.9rem;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+    .speak-btn:hover {
+      background-color: #dbeafe;
+    }
+    .speak-btn:active {
+      transform: scale(0.97);
+    }
+    .speak-btn.speaking {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .auto-audio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+    }
+    .voice-status {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .choice-btn {
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .choice-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .choice-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .feedback-msg {
+      min-height: 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .nav-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .ctrl-btn {
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover {
+      background-color: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .ctrl-btn.primary {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .ctrl-btn.primary:hover {
+      background-color: #1d4ed8;
+    }
+    .ctrl-btn.success {
+      background-color: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .ctrl-btn.success:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="logo-bar">
+    <span class="bsd-tag">בס"ד</span>
+    <a href="index.html" class="profile-link">
+      <img src="profile.jpg" alt="Profile Photo" class="profile-photo">
+    </a>
+    <a href="index.html" class="brand-logo">Welcome to Morah Orna Hebrew class</a>
+  </header>
+
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="index.html">Main</a></li>
+      <li><a href="classwork.html">Classwork</a></li>
+      <li><a href="homework.html">Homework</a></li>
+      <li><a href="games.html" class="active">Games</a></li>
+      <li><a href="practice.html">Practice</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="game-box">
+      <span class="game-badge" id="topicBadge">Hebrew Game</span>
+      <h1 class="game-title" id="gameTitle">Loading Game...</h1>
+
+      <div class="game-stats">
+        <span id="roundText">Question 1 of 10</span>
+        <span id="scoreText">Score: 0</span>
+      </div>
+
+      <p class="prompt-text" id="promptLabel">Match the Hebrew item below:</p>
+
+      <div class="card-area">
+        <div class="card-display" id="cardBox" title="Click to hear Hebrew" onclick="speakCurrent(true)">א</div>
+        <div class="audio-controls" id="audioControls">
+          <button type="button" class="speak-btn" id="speakBtn" onclick="speakCurrent(true)">🔊 Listen in Hebrew</button>
+          <label class="auto-audio-label">
+            <input type="checkbox" id="autoSpeakToggle" checked> Auto-play Hebrew
+          </label>
+        </div>
+        <div class="voice-status" id="voiceStatus">Click 🔊 Listen in Hebrew or tap the card</div>
+      </div>
+
+      <div class="choices-grid" id="choicesBox"></div>
+      <div class="feedback-msg" id="feedback"></div>
+
+      <div class="nav-actions">
+        <a href="games.html" class="ctrl-btn" style="text-decoration:none;">← Back to All 30 Games</a>
+        <button class="ctrl-btn primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">Next →</button>
+        <button class="ctrl-btn success" id="restartBtn" style="display:none;" onclick="startGame()">Play Again</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const gamesData = {
+      1: {
+        title: "1. Alef-Bet Letters א–ז",
+        topic: "Alef-Bet",
+        prompt: "Which Hebrew letter is this?",
+        items: [
+          { q: "א", say: "אָלֶף", a: "Alef (Silent)" },
+          { q: "בּ", say: "בֵּית", a: "Bet (B sound)" },
+          { q: "ב", say: "וֵית", a: "Vet (V sound)" },
+          { q: "ג", say: "גִּימֶל", a: "Gimel (G sound)" },
+          { q: "ד", say: "דָּלֶת", a: "Dalet (D sound)" },
+          { q: "ה", say: "הֵא", a: "Hey (H sound)" },
+          { q: "ו", say: "וָו", a: "Vav (V / O / U)" },
+          { q: "ז", say: "זַיִן", a: "Zayin (Z sound)" }
+        ]
+      },
+      2: {
+        title: "2. Alef-Bet Letters ח–נ",
+        topic: "Alef-Bet",
+        prompt: "Which Hebrew letter is this?",
+        items: [
+          { q: "ח", say: "חֵית", a: "Chet (CH sound)" },
+          { q: "ט", say: "טֵית", a: "Tet (T sound)" },
+          { q: "י", say: "יוֹד", a: "Yod (Y sound)" },
+          { q: "כּ", say: "כַּף", a: "Kaf (K sound)" },
+          { q: "כ", say: "כַף", a: "Chaf (CH sound)" },
+          { q: "ל", say: "לָמֶד", a: "Lamed (L sound)" },
+          { q: "מ", say: "מֵם", a: "Mem (M sound)" },
+          { q: "נ", say: "נוּן", a: "Nun (N sound)" }
+        ]
+      },
+      3: {
+        title: "3. Alef-Bet Letters ס–ת",
+        topic: "Alef-Bet",
+        prompt: "Which Hebrew letter is this?",
+        items: [
+          { q: "ס", say: "סָמֶךְ", a: "Samech (S sound)" },
+          { q: "ע", say: "עַיִן", a: "Ayin (Silent)" },
+          { q: "פּ", say: "פֵּא", a: "Pey (P sound)" },
+          { q: "פ", say: "פֵא", a: "Fey (F sound)" },
+          { q: "צ", say: "צָדִי", a: "Tzadi (TZ sound)" },
+          { q: "ק", say: "קוֹף", a: "Kuf (K sound)" },
+          { q: "ר", say: "רֵישׁ", a: "Resh (R sound)" },
+          { q: "שׁ", say: "שִׁין", a: "Shin (SH sound)" },
+          { q: "שׂ", say: "שִׂין", a: "Sin (S sound)" },
+          { q: "ת", say: "תָּו", a: "Tav (T sound)" }
+        ]
+      },
+      4: {
+        title: "4. Final Letters (סופיות)",
+        topic: "Alef-Bet",
+        prompt: "Which Final (Sofit) letter is this?",
+        items: [
+          { q: "ך", say: "כַף סוֹפִית", a: "Chaf Sofit (Final Chaf)" },
+          { q: "ם", say: "מֵם סוֹפִית", a: "Mem Sofit (Final Mem)" },
+          { q: "ן", say: "נוּן סוֹפִית", a: "Nun Sofit (Final Nun)" },
+          { q: "ף", say: "פֵא סוֹפִית", a: "Fey Sofit (Final Fey)" },
+          { q: "ץ", say: "צָדִי סוֹפִית", a: "Tzadi Sofit (Final Tzadi)" }
+        ]
+      },
+      5: {
+        title: "5. Letter Sound Match",
+        topic: "Alef-Bet",
+        prompt: "Which letter makes this sound?",
+        items: [
+          { q: "SH (Shoe)", say: "", afterSay: "שִׁין", a: "שׁ (Shin)" },
+          { q: "TZ (Pizza)", say: "", afterSay: "צָדִי", a: "צ (Tzadi)" },
+          { q: "L (Lion)", say: "", afterSay: "לָמֶד", a: "ל (Lamed)" },
+          { q: "M (Moon)", say: "", afterSay: "מֵם", a: "מ (Mem)" },
+          { q: "R (Rain)", say: "", afterSay: "רֵישׁ", a: "ר (Resh)" },
+          { q: "G (Garden)", say: "", afterSay: "גִּימֶל", a: "ג (Gimel)" },
+          { q: "F (Fish)", say: "", afterSay: "פֵא", a: "פ (Fey)" },
+          { q: "Z (Zebra)", say: "", afterSay: "זַיִן", a: "ז (Zayin)" }
+        ]
+      },
+      6: {
+        title: "6. Alphabet Order Race",
+        topic: "Alef-Bet",
+        prompt: "Which letter comes NEXT in the Alef-Bet?",
+        items: [
+          { q: "א → ?", say: "אָלֶף", a: "ב (Bet)" },
+          { q: "ב → ?", say: "בֵּית", a: "ג (Gimel)" },
+          { q: "ד → ?", say: "דָּלֶת", a: "ה (Hey)" },
+          { q: "ז → ?", say: "זַיִן", a: "ח (Chet)" },
+          { q: "י → ?", say: "יוֹד", a: "כ (Kaf)" },
+          { q: "ל → ?", say: "לָמֶד", a: "מ (Mem)" },
+          { q: "נ → ?", say: "נוּן", a: "ס (Samech)" },
+          { q: "ק → ?", say: "קוֹף", a: "ר (Resh)" },
+          { q: "שׁ → ?", say: "שִׁין", a: "ת (Tav)" }
+        ]
+      },
+      7: {
+        title: "7. Kamatz & Patach (אָ אַ)",
+        topic: "Vowels / Nekudot",
+        prompt: "How do you read this syllable?",
+        items: [
+          { q: "בָּ", say: "בָּא", a: "BA" },
+          { q: "גַּ", say: "גַּא", a: "GA" },
+          { q: "דָּ", say: "דָּא", a: "DA" },
+          { q: "לַ", say: "לַא", a: "LA" },
+          { q: "מָ", say: "מָא", a: "MA" },
+          { q: "שָׁ", say: "שָׁא", a: "SHA" },
+          { q: "תַּ", say: "תַּא", a: "TA" },
+          { q: "כָּ", say: "כָּא", a: "KA" }
+        ]
+      },
+      8: {
+        title: "8. Tzere & Segol (אֵ אֶ)",
+        topic: "Vowels / Nekudot",
+        prompt: "How do you read this syllable?",
+        items: [
+          { q: "בֵּ", say: "בֵּה", a: "BEH" },
+          { q: "גֶּ", say: "גֶּה", a: "GEH" },
+          { q: "דֵּ", say: "דֵּה", a: "DEH" },
+          { q: "לֶ", say: "לֶה", a: "LEH" },
+          { q: "מֵ", say: "מֵה", a: "MEH" },
+          { q: "נֶ", say: "נֶה", a: "NEH" },
+          { q: "שֵׁ", say: "שֵׁה", a: "SHEH" },
+          { q: "רֶ", say: "רֶה", a: "REH" }
+        ]
+      },
+      9: {
+        title: "9. Chirik Vowel (אִ)",
+        topic: "Vowels / Nekudot",
+        prompt: "How do you read this syllable?",
+        items: [
+          { q: "בִּ", say: "בִּי", a: "BEE" },
+          { q: "גִּי", say: "גִּי", a: "GEE" },
+          { q: "דִּ", say: "דִּי", a: "DEE" },
+          { q: "לִי", say: "לִי", a: "LEE" },
+          { q: "מִ", say: "מִי", a: "MEE" },
+          { q: "נִי", say: "נִי", a: "NEE" },
+          { q: "שִׁי", say: "שִׁי", a: "SHEE" },
+          { q: "תִּ", say: "תִּי", a: "TEE" }
+        ]
+      },
+      10: {
+        title: "10. Cholam Vowel (אֹ אוֹ)",
+        topic: "Vowels / Nekudot",
+        prompt: "How do you read this syllable?",
+        items: [
+          { q: "בּוֹ", say: "בּוֹ", a: "BO" },
+          { q: "גֹּ", say: "גּוֹ", a: "GO" },
+          { q: "דּוֹ", say: "דּוֹ", a: "DO" },
+          { q: "לוֹ", say: "לוֹ", a: "LO" },
+          { q: "מֹ", say: "מוֹ", a: "MO" },
+          { q: "נוֹ", say: "נוֹ", a: "NO" },
+          { q: "שׁוֹ", say: "שׁוֹ", a: "SHO" },
+          { q: "תּוֹ", say: "תּוֹ", a: "TO" }
+        ]
+      },
+      11: {
+        title: "11. Shuruk & Kubutz (אוּ אֻ)",
+        topic: "Vowels / Nekudot",
+        prompt: "How do you read this syllable?",
+        items: [
+          { q: "בּוּ", say: "בּוּ", a: "BOO" },
+          { q: "גֻּ", say: "גּוּ", a: "GOO" },
+          { q: "דּוּ", say: "דּוּ", a: "DOO" },
+          { q: "לוּ", say: "לוּ", a: "LOO" },
+          { q: "מֻ", say: "מוּ", a: "MOO" },
+          { q: "נוּ", say: "נוּ", a: "NOO" },
+          { q: "שׁוּ", say: "שׁוּ", a: "SHOO" },
+          { q: "תֻּ", say: "תּוּ", a: "TOO" }
+        ]
+      },
+      12: {
+        title: "12. Syllable Builder",
+        topic: "Vowels / Nekudot",
+        prompt: "Read the whole Hebrew word!",
+        items: [
+          { q: "שָׁלוֹם", a: "Shalom (Hello / Peace)" },
+          { q: "תּוֹדָה", a: "Todah (Thank you)" },
+          { q: "אַבָּא", a: "Abba (Dad)" },
+          { q: "אִמָּא", a: "Imma (Mom)" },
+          { q: "סֵפֶר", a: "Sefer (Book)" },
+          { q: "כֶּלֶב", a: "Kelev (Dog)" },
+          { q: "בַּיִת", a: "Bayit (House)" },
+          { q: "מַיִם", a: "Mayim (Water)" }
+        ]
+      },
+      13: {
+        title: "13. Classroom Words (בַּכִּתָּה)",
+        topic: "Vocabulary",
+        prompt: "What does this classroom word mean?",
+        items: [
+          { q: "סֵפֶר", a: "Book (Sefer)" },
+          { q: "עִפָּרוֹן", a: "Pencil (Iparon)" },
+          { q: "מַחְבֶּרֶת", a: "Notebook (Machberet)" },
+          { q: "מוֹרָה", a: "Teacher (Morah)" },
+          { q: "תַּלְמִיד", a: "Student (Talmid)" },
+          { q: "שֻׁלְחָן", a: "Desk / Table (Shulchan)" },
+          { q: "כִּסֵּא", a: "Chair (Kisei)" },
+          { q: "תִּיק", a: "Backpack (Tik)" }
+        ]
+      },
+      14: {
+        title: "14. Colors in Hebrew (צְבָעִים)",
+        topic: "Vocabulary",
+        prompt: "Which color is this?",
+        items: [
+          { q: "אָדוֹם", a: "Red (Adom)" },
+          { q: "כָּחוֹל", a: "Blue (Kachol)" },
+          { q: "צָהוֹב", a: "Yellow (Tzahov)" },
+          { q: "יָרוֹק", a: "Green (Yarok)" },
+          { q: "כָּתוֹם", a: "Orange (Katom)" },
+          { q: "סָגוֹל", a: "Purple (Sagol)" },
+          { q: "לָבָן", a: "White (Lavan)" },
+          { q: "שָׁחוֹר", a: "Black (Shachor)" }
+        ]
+      },
+      15: {
+        title: "15. Numbers 1–10 (מִסְפָּרִים)",
+        topic: "Vocabulary",
+        prompt: "Which number is this?",
+        items: [
+          { q: "אַחַת", a: "1 (Achat)" },
+          { q: "שְׁתַּיִם", a: "2 (Shtayim)" },
+          { q: "שָׁלוֹשׁ", a: "3 (Shalosh)" },
+          { q: "אַרְבַּע", a: "4 (Arba)" },
+          { q: "חָמֵשׁ", a: "5 (Chamesh)" },
+          { q: "שֵׁשׁ", a: "6 (Shesh)" },
+          { q: "שֶׁבַע", a: "7 (Sheva)" },
+          { q: "שְׁמוֹנֶה", a: "8 (Shmoneh)" },
+          { q: "תֵּשַׁע", a: "9 (Tesha)" },
+          { q: "עֶשֶׂר", a: "10 (Eser)" }
+        ]
+      },
+      16: {
+        title: "16. Family Members (מִשְׁפָּחָה)",
+        topic: "Vocabulary",
+        prompt: "Who is this family member?",
+        items: [
+          { q: "אִמָּא", a: "Mother (Imma)" },
+          { q: "אַבָּא", a: "Father (Abba)" },
+          { q: "אָח", a: "Brother (Ach)" },
+          { q: "אָחוֹת", a: "Sister (Achot)" },
+          { q: "סָבָא", a: "Grandfather (Saba)" },
+          { q: "סָבְתָא", a: "Grandmother (Savta)" },
+          { q: "תִּינוֹק", a: "Baby (Tinok)" },
+          { q: "מִשְׁפָּחָה", a: "Family (Mishpachah)" }
+        ]
+      },
+      17: {
+        title: "17. Foods & Fruits (אֹכֶל)",
+        topic: "Vocabulary",
+        prompt: "What food or fruit is this?",
+        items: [
+          { q: "תַּפּוּחַ", a: "Apple (Tapuach)" },
+          { q: "בָּנָנָה", a: "Banana (Banana)" },
+          { q: "לֶחֶם", a: "Bread (Lechem)" },
+          { q: "חָלָב", a: "Milk (Chalav)" },
+          { q: "מַיִם", a: "Water (Mayim)" },
+          { q: "גְּבִינָה", a: "Cheese (Gvinah)" },
+          { q: "עוּגָה", a: "Cake (Ugah)" },
+          { q: "גְּלִידָה", a: "Ice Cream (Glidah)" }
+        ]
+      },
+      18: {
+        title: "18. Animals (חַיּוֹת)",
+        topic: "Vocabulary",
+        prompt: "Which animal is this?",
+        items: [
+          { q: "כֶּלֶב", a: "Dog (Kelev)" },
+          { q: "חָתוּל", a: "Cat (Chatul)" },
+          { q: "דָּג", a: "Fish (Dag)" },
+          { q: "צִפּוֹר", a: "Bird (Tzipor)" },
+          { q: "אַרְיֵה", a: "Lion (Aryeh)" },
+          { q: "פִּיל", a: "Elephant (Pil)" },
+          { q: "סוּס", a: "Horse (Sus)" },
+          { q: "דֹּב", a: "Bear (Dov)" }
+        ]
+      },
+      19: {
+        title: "19. Days of the Week",
+        topic: "Vocabulary",
+        prompt: "Which day of the week is this?",
+        items: [
+          { q: "יוֹם רִאשׁוֹן", a: "Sunday (Yom Rishon)" },
+          { q: "יוֹם שֵׁנִי", a: "Monday (Yom Sheni)" },
+          { q: "יוֹם שְׁלִישִׁי", a: "Tuesday (Yom Shlishi)" },
+          { q: "יוֹם רְבִיעִי", a: "Wednesday (Yom Revi'i)" },
+          { q: "יוֹם חֲמִישִׁי", a: "Thursday (Yom Chamishi)" },
+          { q: "יוֹם שִׁשִּׁי", a: "Friday (Yom Shishi)" },
+          { q: "שַׁבָּת", a: "Saturday / Shabbat" }
+        ]
+      },
+      20: {
+        title: "20. Weather & Seasons",
+        topic: "Vocabulary",
+        prompt: "What weather or season is this?",
+        items: [
+          { q: "שֶׁמֶשׁ", a: "Sun (Shemesh)" },
+          { q: "גֶּשֶׁם", a: "Rain (Geshem)" },
+          { q: "שֶׁלֶג", a: "Snow (Sheleg)" },
+          { q: "רוּחַ", a: "Wind (Ruach)" },
+          { q: "קַיִץ", a: "Summer (Kayitz)" },
+          { q: "חֹרֶף", a: "Winter (Choref)" },
+          { q: "אָבִיב", a: "Spring (Aviv)" },
+          { q: "סְתָו", a: "Fall / Autumn (Stav)" }
+        ]
+      },
+      21: {
+        title: "21. Action Verbs",
+        topic: "Vocabulary",
+        prompt: "What does this action word mean?",
+        items: [
+          { q: "אוֹכֵל", a: "Eating (Ochel)" },
+          { q: "שׁוֹתֶה", a: "Drinking (Shoteh)" },
+          { q: "קוֹרֵא", a: "Reading (Koreh)" },
+          { q: "כּוֹתֵב", a: "Writing (Kotev)" },
+          { q: "הוֹלֵךְ", a: "Walking (Holech)" },
+          { q: "רָץ", a: "Running (Ratz)" },
+          { q: "שָׁר", a: "Singing (Shar)" },
+          { q: "יָשֵׁן", a: "Sleeping (Yashen)" }
+        ]
+      },
+      22: {
+        title: "22. Shabbat Table Match",
+        topic: "Holidays",
+        prompt: "What is this Shabbat item?",
+        items: [
+          { q: "חַלָּה", a: "Challah Bread" },
+          { q: "נֵרוֹת", a: "Shabbat Candles (Nerot)" },
+          { q: "קִדּוּשׁ", a: "Kiddush Blessing" },
+          { q: "יַיִן / מִיץ עֲנָבִים", say: "יַיִן", a: "Wine / Grape Juice" },
+          { q: "שַׁבָּת שָׁלוֹם", a: "Shabbat Shalom!" },
+          { q: "הַבְדָּלָה", a: "Havdalah" }
+        ]
+      },
+      23: {
+        title: "23. Rosh Hashanah & Yom Kippur",
+        topic: "Holidays",
+        prompt: "Match this High Holiday word:",
+        items: [
+          { q: "שׁוֹפָר", a: "Shofar (Ram's Horn)" },
+          { q: "תַּפּוּחַ בִּדְבַשׁ", a: "Apple in Honey" },
+          { q: "שָׁנָה טוֹבָה", a: "Happy New Year (Shanah Tovah)" },
+          { q: "רִמּוֹן", a: "Pomegranate (Rimon)" },
+          { q: "סְלִיחָה", a: "Sorry / Forgiveness (Slichah)" },
+          { q: "גְּמַר חֲתִימָה טוֹבָה", a: "Yom Kippur Greeting" }
+        ]
+      },
+      24: {
+        title: "24. Sukkot & Simchat Torah",
+        topic: "Holidays",
+        prompt: "Match this Sukkot / Simchat Torah word:",
+        items: [
+          { q: "סֻכָּה", a: "Sukkah Booth" },
+          { q: "לוּלָב", a: "Lulav (Palm Branch)" },
+          { q: "אֶתְרוֹג", a: "Etrog (Citron)" },
+          { q: "סְכָךְ", a: "Schach (Sukkah Roof)" },
+          { q: "תּוֹרָה", a: "Torah Scroll" },
+          { q: "דֶּגֶל", a: "Flag (Degel)" }
+        ]
+      },
+      25: {
+        title: "25. Chanukah Dreidel Quiz",
+        topic: "Holidays",
+        prompt: "Match this Chanukah word:",
+        items: [
+          { q: "חֲנֻכִּיָּה", a: "Chanukiyah (Menorah)" },
+          { q: "סְבִיבוֹן", a: "Dreidel (Sevivon)" },
+          { q: "סֻפְגָּנִיָּה", a: "Jelly Donut (Sufganiyah)" },
+          { q: "לְבִיבוֹת", a: "Latkes (Levivot)" },
+          { q: "שַׁמָּשׁ", a: "Shamash (Helper Candle)" },
+          { q: "נֵס גָּדוֹל הָיָה שָׁם", a: "A Great Miracle Happened There" }
+        ]
+      },
+      26: {
+        title: "26. Tu BiShvat Trees",
+        topic: "Holidays",
+        prompt: "Match this Tu BiShvat word:",
+        items: [
+          { q: "עֵץ", a: "Tree (Etz)" },
+          { q: "פְּרִי", a: "Fruit (Pri)" },
+          { q: "פֶּרַח", a: "Flower (Perach)" },
+          { q: "עָלֶה", a: "Leaf (Aleh)" },
+          { q: "שׁוֹרָשִׁים", a: "Roots (Shorashim)" },
+          { q: "אֶרֶץ יִשְׂרָאֵל", a: "Land of Israel" }
+        ]
+      },
+      27: {
+        title: "27. Purim Megillah Match",
+        topic: "Holidays",
+        prompt: "Match this Purim word:",
+        items: [
+          { q: "מְגִלָּה", a: "Megillah Scroll" },
+          { q: "רַעֲשָׁן", a: "Gragger / Noisemaker (Ra'ashan)" },
+          { q: "אָזְנֵי הָמָן", a: "Hamantaschen (Oznei Haman)" },
+          { q: "מִשְׁלוֹחַ מָנוֹת", a: "Mishloach Manot Gift Baskets" },
+          { q: "אֶסְתֵּר", a: "Queen Esther" },
+          { q: "מָרְדְּכַי", a: "Mordechai" }
+        ]
+      },
+      28: {
+        title: "28. Pesach Seder Order",
+        topic: "Holidays",
+        prompt: "Match this Pesach word:",
+        items: [
+          { q: "מַצָּה", a: "Matzah" },
+          { q: "מָרוֹר", a: "Maror (Bitter Herbs)" },
+          { q: "חֲרוֹסֶת", a: "Charoset" },
+          { q: "הַגָּדָה", a: "Haggadah" },
+          { q: "אֲפִיקוֹמָן", a: "Afikoman" },
+          { q: "מַה נִּשְׁתַּנָּה", a: "The Four Questions" }
+        ]
+      },
+      29: {
+        title: "29. Yom Ha'atzmaut Israel",
+        topic: "Holidays",
+        prompt: "Match this Israel word:",
+        items: [
+          { q: "יִשְׂרָאֵל", a: "Israel" },
+          { q: "יְרוּשָׁלַיִם", a: "Jerusalem (Yerushalayim)" },
+          { q: "דֶּגֶל יִשְׂרָאֵל", a: "Flag of Israel" },
+          { q: "מָגֵן דָּוִד", a: "Star of David (Magen David)" },
+          { q: "כֹּתֶל", a: "Western Wall (Kotel)" },
+          { q: "הַתִּקְוָה", a: "Hatikvah (National Anthem)" }
+        ]
+      },
+      30: {
+        title: "30. Hebrew Memory Challenge",
+        topic: "All Topics",
+        prompt: "Ultimate Hebrew Challenge! What does this mean?",
+        items: [
+          { q: "שָׁלוֹם", a: "Hello / Peace" },
+          { q: "תּוֹדָה רַבָּה", a: "Thank you very much" },
+          { q: "בְּבַקָּשָׁה", a: "Please / You're welcome" },
+          { q: "בֹּקֶר טוֹב", a: "Good morning" },
+          { q: "לַיְלָה טוֹב", a: "Good night" },
+          { q: "כֵּן", a: "Yes (Ken)" },
+          { q: "לֹא", a: "No (Lo)" },
+          { q: "בְּהַצְלָחָה", a: "Good luck! (Behatzlachah)" }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const gameId = parseInt(params.get("id"), 10) || 1;
+    const activeGame = gamesData[gameId] || gamesData[1];
+
+    document.title = activeGame.title + " - Morah Orna Hebrew Class";
+    document.getElementById("topicBadge").textContent = activeGame.topic;
+    document.getElementById("gameTitle").textContent = activeGame.title;
+    document.getElementById("promptLabel").textContent = activeGame.prompt;
+
+    let round = 0;
+    let score = 0;
+    let current = null;
+    let answered = false;
+    const totalRounds = 10;
+
+    // Gentle chime sound effects via Web Audio API
+    let audioCtx = null;
+    function playChime(isCorrect) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (isCorrect) {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // Check for native Hebrew TTS voice (NEVER fall back to English)
+    let nativeHebrewVoice = null;
+    function detectHebrewVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      nativeHebrewVoice = voices.find(v => {
+        const lang = v.lang.toLowerCase();
+        return lang === "he" || lang.startsWith("he-") || lang === "iw" || lang.startsWith("iw-");
+      }) || null;
+    }
+
+    if ("speechSynthesis" in window) {
+      detectHebrewVoice();
+      window.speechSynthesis.onvoiceschanged = detectHebrewVoice;
+    }
+
+    let currentAudio = null;
+
+    function setSpeakingUI(isSpeaking) {
+      const speakBtn = document.getElementById("speakBtn");
+      if (!speakBtn) return;
+      if (isSpeaking) {
+        speakBtn.classList.add("speaking");
+      } else {
+        speakBtn.classList.remove("speaking");
+      }
+    }
+
+    // Speak exclusively in Hebrew (never English)
+    function speakHebrew(hebrewText) {
+      const cleanHeb = (hebrewText || "").replace(/[→?]/g, "").trim();
+      if (!cleanHeb) return;
+
+      detectHebrewVoice();
+
+      // Stop any ongoing audio
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (currentAudio) {
+        try {
+          currentAudio.pause();
+          currentAudio = null;
+        } catch (e) {}
+      }
+
+      // 1. Use device's native Hebrew voice if installed
+      if (nativeHebrewVoice && "speechSynthesis" in window) {
+        const utterance = new SpeechSynthesisUtterance(cleanHeb);
+        utterance.voice = nativeHebrewVoice;
+        utterance.lang = "he-IL";
+        utterance.rate = 0.85;
+        utterance.onstart = () => setSpeakingUI(true);
+        utterance.onend = () => setSpeakingUI(false);
+        utterance.onerror = () => {
+          setSpeakingUI(false);
+          playCloudHebrewTTS(cleanHeb);
+        };
+        setTimeout(() => window.speechSynthesis.speak(utterance), 30);
+        return;
+      }
+
+      // 2. Otherwise stream authentic Israeli Hebrew audio (he)
+      playCloudHebrewTTS(cleanHeb);
+    }
+
+    function playCloudHebrewTTS(cleanHeb) {
+      const encoded = encodeURIComponent(cleanHeb);
+      const urls = [
+        "https://translate.google.com/translate_tts?ie=UTF-8&tl=he&client=tw-ob&q=" + encoded,
+        "https://translate.google.com/translate_tts?ie=UTF-8&tl=he&client=gtx&q=" + encoded
+      ];
+
+      let attempt = 0;
+      function tryPlay() {
+        if (attempt >= urls.length) {
+          setSpeakingUI(false);
+          const statusEl = document.getElementById("voiceStatus");
+          if (statusEl) {
+            statusEl.textContent = "Connect to the internet or install a Hebrew voice pack in device settings for audio.";
+          }
+          return;
+        }
+
+        const audio = new Audio();
+        audio.referrerPolicy = "no-referrer";
+        audio.src = urls[attempt];
+        currentAudio = audio;
+
+        audio.onplay = () => setSpeakingUI(true);
+        audio.onended = () => setSpeakingUI(false);
+        audio.onerror = () => {
+          attempt++;
+          tryPlay();
+        };
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Autoplay blocked before first click; clicking Listen will play immediately
+            setSpeakingUI(false);
+          });
+        }
+      }
+
+      tryPlay();
+    }
+
+    function speakCurrent(isUserClick) {
+      if (!current) return;
+      if (isUserClick && audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      if (answered && current.afterSay) {
+        speakHebrew(current.afterSay);
+        return;
+      }
+
+      const heb = current.say !== undefined ? current.say : (/[֐-׿]/.test(current.q) ? current.q : "");
+      speakHebrew(heb);
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function startGame() {
+      round = 0;
+      score = 0;
+      document.getElementById("restartBtn").style.display = "none";
+      document.getElementById("audioControls").style.display = "flex";
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      round++;
+      answered = false;
+      const cardBox = document.getElementById("cardBox");
+
+      if (round > totalRounds) {
+        cardBox.classList.remove("small-text");
+        cardBox.textContent = "🎉";
+        document.getElementById("audioControls").style.display = "none";
+        document.getElementById("voiceStatus").style.display = "none";
+        document.getElementById("choicesBox").innerHTML = "";
+        document.getElementById("feedback").style.color = "#1d4ed8";
+        document.getElementById("feedback").textContent = "Kol HaKavod! You scored " + score + " out of " + totalRounds + "!";
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("restartBtn").style.display = "inline-block";
+        return;
+      }
+
+      document.getElementById("voiceStatus").style.display = "block";
+      document.getElementById("voiceStatus").textContent = "Click 🔊 Listen in Hebrew or tap the card";
+      document.getElementById("roundText").textContent = "Question " + round + " of " + totalRounds;
+      document.getElementById("scoreText").textContent = "Score: " + score;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("nextBtn").style.display = "none";
+
+      current = activeGame.items[Math.floor(Math.random() * activeGame.items.length)];
+      cardBox.textContent = current.q;
+
+      if (current.q.length > 6) {
+        cardBox.classList.add("small-text");
+      } else {
+        cardBox.classList.remove("small-text");
+      }
+
+      const speakBtn = document.getElementById("speakBtn");
+      const hasPromptAudio = (current.say !== undefined && current.say !== "") || /[֐-׿]/.test(current.q);
+      speakBtn.style.display = hasPromptAudio ? "inline-flex" : "none";
+
+      const wrongChoices = shuffle(activeGame.items.filter(item => item.a !== current.a)).slice(0, 3);
+      const options = shuffle([current, ...wrongChoices]);
+
+      const choicesBox = document.getElementById("choicesBox");
+      choicesBox.innerHTML = "";
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = opt.a;
+        btn.onclick = () => checkAnswer(btn, opt);
+        choicesBox.appendChild(btn);
+      });
+
+      if (hasPromptAudio && document.getElementById("autoSpeakToggle").checked) {
+        speakCurrent(false);
+      }
+    }
+
+    function checkAnswer(clickedBtn, selected) {
+      answered = true;
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById("feedback");
+      if (selected.a === current.a) {
+        clickedBtn.classList.add("correct");
+        score++;
+        document.getElementById("scoreText").textContent = "Score: " + score;
+        feedback.style.color = "#047857";
+        feedback.textContent = "✅ Correct! " + current.q + " = " + current.a;
+        playChime(true);
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns.forEach(b => {
+          if (b.textContent === current.a) b.classList.add("correct");
+        });
+        feedback.style.color = "#be123c";
+        feedback.textContent = "❌ Good try! " + current.q + " = " + current.a;
+        playChime(false);
+      }
+
+      if (current.afterSay) {
+        const speakBtn = document.getElementById("speakBtn");
+        speakBtn.style.display = "inline-flex";
+      }
+
+      if (document.getElementById("autoSpeakToggle").checked) {
+        setTimeout(() => {
+          if (current.afterSay) {
+            speakHebrew(current.afterSay);
+          } else {
+            speakCurrent(false);
+          }
+        }, 320);
+      }
+
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    startGame();
+  </script>
+
+</body>
+</html>

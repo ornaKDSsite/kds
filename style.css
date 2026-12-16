@@ -1,6 +1,5 @@
 /* =========================================================
    Shared Stylesheet for Morah Orna Hebrew Class
-   Edit colors & fonts in :root below to update all 5 pages!
    ========================================================= */
 
 :root {
@@ -10,7 +9,7 @@
   --bg-page: #f8f9fa;
   --bg-surface: #ffffff;
   --bg-search: #f1f3f5;
-  --bg-nav: #1e293b;
+  --bg-nav: #ffffff;
   --bg-nav-hover: #334155;
 
   --primary: #2563eb;
@@ -173,8 +172,13 @@ body {
 
 /* 3. Bottom Navigation Bar */
 .nav-bar {
-  background-color: var(--bg-nav);
-  padding: 0 24px;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 4px 10px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .nav-bar ul {
@@ -182,22 +186,25 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  background: transparent;
 }
 
 .nav-bar a {
   display: block;
-  padding: 14px 18px;
-  color: #f8fafc;
+  padding: 5px 10px;
+  color: #1e293b;
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: background-color 0.2s;
+  font-size: 11px !important;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-bar a:hover,
 .nav-bar a.active {
-  background-color: var(--bg-nav-hover);
+  background-color: #2563eb;
+  color: #ffffff;
 }
 
 /* Shared Main Container & Typography */

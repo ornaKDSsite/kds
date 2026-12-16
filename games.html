@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Games - Morah Orna Hebrew class</title>
+  <title>Hebrew Games - Morah Orna Hebrew class</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -245,8 +246,8 @@
       font-size: 0.75rem;
       font-weight: 600;
       border-radius: 999px;
-      background-color: #e0e7ff;
-      color: #1d4ed8;
+      background-color: #fef3c7;
+      color: #b45309;
       white-space: nowrap;
     }
 
@@ -257,7 +258,7 @@
       color: #64748b;
     }
 
-    /* 3. Bottom Colorful Navigation Bar */
+    /* 3. Bottom Colorful Navigation Bar (Exact match with classwork.html) */
     .nav-bar {
       background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
       padding: 8px 24px;
@@ -320,192 +321,335 @@
       margin-bottom: 24px;
     }
 
-    .game-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .game-filter-btn { padding: 8px 16px; font-family: inherit; font-size: 0.9rem; font-weight: 500; color: #334155; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
-    .game-filter-btn:hover { border-color: #d97706; color: #d97706; }
-    .game-filter-btn.active { background-color: #f59e0b; color: #ffffff; border-color: #f59e0b; }
-    .table-wrapper { background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: center; }
-    thead { background-color: #fffbeb; border-bottom: 2px solid #fde68a; }
-    th { padding: 14px 12px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #92400e; width: 33.33%; }
-    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; vertical-align: middle; }
-    td:last-child { border-right: none; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background-color: #f8fafc; }
-    .game-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px 14px; font-family: 'Fredoka', "Inter", sans-serif; font-size: 0.95rem; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 10px; box-shadow: 0 3px 0 rgba(0,0,0,0.16); transition: transform 0.15s, filter 0.15s; }
-    .game-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .c-blue { background-color: #2563eb; } .c-teal { background-color: #0d9488; } .c-purple { background-color: #7c3aed; }
-    .c-amber { background-color: #d97706; } .c-rose { background-color: #e11d48; } .c-emerald { background-color: #059669; }
-    .c-indigo { background-color: #4f46e5; } .c-orange { background-color: #ea580c; } .c-cyan { background-color: #0891b2; }
-    .c-pink { background-color: #db2777; }
+    /* Topic Filter Pills matching Classwork */
+    .topic-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
 
+    .topic-btn {
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #334155;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-btn:hover {
+      border-color: #f59e0b;
+      color: #d97706;
+    }
+
+    .topic-btn.active {
+      background-color: #f59e0b;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+
+    /* Games 3x10 Colorful Button Table */
+    .games-table-wrapper {
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+    }
+
+    .games-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 12px;
+    }
+
+    .games-table th {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #475569;
+      background-color: #f1f5f9;
+      border-radius: 8px;
+      text-align: center;
+      width: 33.33%;
+    }
+
+    .games-table td {
+      padding: 0;
+      width: 33.33%;
+    }
+
+    .game-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-family: 'Fredoka', "Inter", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-blue    { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #047857); }
+    .btn-purple  { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .btn-amber   { background: linear-gradient(135deg, #f59e0b, #b45309); }
+    .btn-rose    { background: linear-gradient(135deg, #f43f5e, #be123c); }
+    .btn-teal    { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+    .btn-indigo  { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .btn-orange  { background: linear-gradient(135deg, #f97316, #c2410c); }
+    .btn-cyan    { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+    .btn-pink    { background: linear-gradient(135deg, #ec4899, #be185d); }
+    .btn-lime    { background: linear-gradient(135deg, #65a30d, #3f6212); }
+
+    .hidden-cell {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      .games-table {
+        border-spacing: 8px;
+      }
+      .game-btn {
+        font-size: 0.85rem;
+        padding: 10px 8px;
+        min-height: 48px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo-bar">
-      <span class="bsd-tag" dir="rtl" lang="he">בס"ד</span>
-      <a href="#profile" class="profile-link" aria-label="User Profile">
-        <img src="profile.jpg" alt="Profile Photo" class="profile-photo" />
-      </a>
-      <a href="index.html" class="brand-logo">Welcome to Morah Orna Hebrew class</a>
-    </div>
-
-    <div class="search-bar">
-      <form class="search-form" id="siteSearchForm" role="search">
-        <input type="search" id="siteSearchInput" placeholder="Search lessons, homework, games, or Hebrew words..." aria-label="Search site" autocomplete="off" />
-        <button type="submit">Search</button>
-      </form>
-
-      <div class="search-results-box" id="searchResultsBox" aria-live="polite">
-        <div class="search-results-header">
-          <span id="resultsCountText">Search Results</span>
-          <button type="button" class="clear-search-btn" id="clearSearchBtn">Clear</button>
-        </div>
-        <ul class="search-results-list" id="searchResultsList"></ul>
-      </div>
-    </div>
-
-    <nav class="nav-bar" aria-label="Primary Navigation">
-      <ul>
-        <li><a href="index.html" class="nav-main">Main</a></li>
-        <li><a href="classwork.html" class="nav-classwork">Classwork</a></li>
-        <li><a href="homework.html" class="nav-homework">Homework</a></li>
-        <li><a href="games.html" class="nav-games active">Games</a></li>
-        <li><a href="practice.html" class="nav-practice">Practice</a></li>
-      </ul>
-    </nav>
+  <!-- 1. Top Logo Bar -->
+  <header class="logo-bar">
+    <span class="bsd-tag">בס"ד</span>
+    <a href="index.html" class="profile-link">
+      <img src="profile.jpg" alt="Profile Photo" class="profile-photo">
+    </a>
+    <a href="index.html" class="brand-logo">Welcome to Morah Orna Hebrew class</a>
   </header>
 
+  <!-- 2. Middle Search Bar with Live Results Box -->
+  <div class="search-bar">
+    <form class="search-form" id="searchForm">
+      <input type="text" id="searchInput" placeholder="Search all 30 Hebrew games...">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="search-results-box" id="searchResultsBox">
+      <div class="search-results-header">
+        <span id="searchResultsCount">Search Results</span>
+        <button type="button" class="clear-search-btn" onclick="clearSearch()">Clear</button>
+      </div>
+      <ul class="search-results-list" id="searchResultsList"></ul>
+    </div>
+  </div>
+
+  <!-- 3. Bottom Colorful Navigation Bar -->
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="index.html" class="nav-main">Main</a></li>
+      <li><a href="classwork.html" class="nav-classwork">Classwork</a></li>
+      <li><a href="homework.html" class="nav-homework">Homework</a></li>
+      <li><a href="games.html" class="nav-games active">Games</a></li>
+      <li><a href="practice.html" class="nav-practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
   <main>
     <h1>Hebrew Games</h1>
-    <p class="page-subtitle">Pick a topic below or click any of the 30 colorful game buttons to start playing!</p>
-    <div class="game-menu" role="group" aria-label="Filter games by topic">
-      <button class="game-filter-btn active" data-category="all">All Games (30)</button>
-      <button class="game-filter-btn" data-category="alef-bet">Alef-Bet (1–6)</button>
-      <button class="game-filter-btn" data-category="vowels">Vowels / Nekudot (7–12)</button>
-      <button class="game-filter-btn" data-category="vocabulary">Vocabulary (13–21)</button>
-      <button class="game-filter-btn" data-category="holidays">Holidays (22–30)</button>
+    <p class="page-subtitle">Choose any of our 30 interactive games to practice Alef-Bet, vowels, vocabulary, and holidays with Israeli Hebrew audio.</p>
+
+    <!-- Topic Filter Pills -->
+    <div class="topic-menu" id="topicMenu">
+      <button type="button" class="topic-btn active" data-topic="all">All Games (30)</button>
+      <button type="button" class="topic-btn" data-topic="alef-bet">Alef-Bet (1–6)</button>
+      <button type="button" class="topic-btn" data-topic="vowels">Vowels / Nekudot (7–12)</button>
+      <button type="button" class="topic-btn" data-topic="vocabulary">Vocabulary (13–21)</button>
+      <button type="button" class="topic-btn" data-topic="holidays">Holidays &amp; Shabbat (22–30)</button>
     </div>
-    <div class="table-wrapper">
-      <table id="gamesTable">
+
+    <!-- 3x10 Games Table -->
+    <div class="games-table-wrapper">
+      <table class="games-table" id="gamesTable">
         <thead>
-          <tr><th>Column 1 &bull; Starter</th><th>Column 2 &bull; Practice</th><th>Column 3 &bull; Challenge</th></tr>
+          <tr>
+            <th>Column 1</th>
+            <th>Column 2</th>
+            <th>Column 3</th>
+          </tr>
         </thead>
-        <tbody>
-          <tr data-category="alef-bet"><td><a href="#game-1" class="game-btn c-blue">1. Alef-Bet Letters א–ז</a></td><td><a href="#game-2" class="game-btn c-teal">2. Alef-Bet Letters ח–נ</a></td><td><a href="#game-3" class="game-btn c-purple">3. Alef-Bet Letters ס–ת</a></td></tr>
-          <tr data-category="alef-bet"><td><a href="#game-1" class="game-btn c-amber">4. Final Letters (סופיות)</a></td><td><a href="#game-2" class="game-btn c-rose">5. Letter Sound Match</a></td><td><a href="#game-3" class="game-btn c-emerald">6. Alphabet Order Race</a></td></tr>
-          <tr data-category="vowels"><td><a href="#game-1" class="game-btn c-indigo">7. Kamatz & Patach (אָ אַ)</a></td><td><a href="#game-2" class="game-btn c-orange">8. Tzere & Segol (אֵ אֶ)</a></td><td><a href="#game-3" class="game-btn c-cyan">9. Chirik Vowel (אִ)</a></td></tr>
-          <tr data-category="vowels"><td><a href="#game-1" class="game-btn c-pink">10. Cholam Vowel (אֹ אוֹ)</a></td><td><a href="#game-2" class="game-btn c-blue">11. Shuruk & Kubutz (אוּ אֻ)</a></td><td><a href="#game-3" class="game-btn c-teal">12. Syllable Builder</a></td></tr>
-          <tr data-category="vocabulary"><td><a href="#game-1" class="game-btn c-purple">13. Classroom Words (בַּכִּתָּה)</a></td><td><a href="#game-2" class="game-btn c-amber">14. Colors in Hebrew (צְבָעִים)</a></td><td><a href="#game-3" class="game-btn c-rose">15. Numbers 1–10 (מִסְפָּרִים)</a></td></tr>
-          <tr data-category="vocabulary"><td><a href="#game-1" class="game-btn c-emerald">16. Family Members (מִשְׁפָּחָה)</a></td><td><a href="#game-2" class="game-btn c-indigo">17. Foods & Fruits (אֹכֶל)</a></td><td><a href="#game-3" class="game-btn c-orange">18. Animals (חַיּוֹת)</a></td></tr>
-          <tr data-category="vocabulary"><td><a href="#game-1" class="game-btn c-cyan">19. Days of the Week</a></td><td><a href="#game-2" class="game-btn c-pink">20. Weather & Seasons</a></td><td><a href="#game-3" class="game-btn c-blue">21. Action Verbs</a></td></tr>
-          <tr data-category="holidays"><td><a href="#game-1" class="game-btn c-teal">22. Shabbat Table Match</a></td><td><a href="#game-2" class="game-btn c-purple">23. Rosh Hashanah & Yom Kippur</a></td><td><a href="#game-3" class="game-btn c-amber">24. Sukkot & Simchat Torah</a></td></tr>
-          <tr data-category="holidays"><td><a href="#game-1" class="game-btn c-rose">25. Chanukah Dreidel Quiz</a></td><td><a href="#game-2" class="game-btn c-emerald">26. Tu BiShvat Trees</a></td><td><a href="#game-3" class="game-btn c-indigo">27. Purim Megillah Match</a></td></tr>
-          <tr data-category="holidays"><td><a href="#game-1" class="game-btn c-orange">28. Pesach Seder Order</a></td><td><a href="#game-2" class="game-btn c-cyan">29. Yom Ha'atzmaut Israel</a></td><td><a href="#game-3" class="game-btn c-pink">30. Hebrew Memory Challenge</a></td></tr>
-        </tbody>
+        <tbody id="gamesTbody"></tbody>
       </table>
     </div>
   </main>
-  <script>
-    const gameFilterBtns = document.querySelectorAll('.game-filter-btn');
-    const gameRows = document.querySelectorAll('#gamesTable tbody tr');
-    let activeCategory = 'all';
-    window.filterPageContent = function(query) {
-      gameRows.forEach(row => {
-        const matchesCategory = activeCategory === 'all' || row.dataset.category === activeCategory;
-        const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
-        row.style.display = (matchesCategory && matchesSearch) ? '' : 'none';
-      });
-    };
-    gameFilterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        gameFilterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.dataset.category;
-        window.filterPageContent(document.getElementById('siteSearchInput').value.toLowerCase().trim());
-      });
-    });
-  </script>
 
   <script>
-    const siteIndex = [
-      { title: "Letters א – ה & Kamatz / Patach Vowels", desc: "Classwork lesson, PDF worksheet & class slides", page: "Classwork", url: "classwork.html", keywords: "alef bet nekudot vowels kamatz patach worksheet slides pdf" },
-      { title: "Classroom Objects (בַּכִּתָּה)", desc: "Vocabulary word list & flashcards", page: "Classwork", url: "classwork.html", keywords: "vocabulary bakita classroom objects book pencil teacher" },
-      { title: "Chanukah Story & Blessings", desc: "Holiday reading sheet & Chanukah game", page: "Classwork", url: "classwork.html", keywords: "holidays chanukah blessings story parasha" },
-      { title: "Short Story: שָׁלוֹם כִּתָּה א׳", desc: "Reading story PDF & audio recording", page: "Classwork", url: "classwork.html", keywords: "reading shalom kita audio story" },
-      { title: "Alef-Bet & Handwriting Homework", desc: "Letters א – ה tracing sheet & vowel matching (Due Friday)", page: "Homework", url: "homework.html", keywords: "homework tracing handwriting letters vowels friday" },
-      { title: "Hebrew Reading & Parent Reading Log", desc: "Weekly reading passage & parent signature log (Due Thursday)", page: "Homework", url: "homework.html", keywords: "homework reading log parent folder thursday" },
-      { title: "Vocabulary & Words Homework", desc: "Classroom objects word sheet & online flashcards", page: "Homework", url: "homework.html", keywords: "homework vocabulary words sheet flashcards" },
-      { title: "Parasha & Holidays Family Sheet", desc: "Weekly Torah portion questions & holiday matching", page: "Homework", url: "homework.html", keywords: "homework parasha torah holidays shabbat" },
-      { title: "Alef-Bet Letter Games (1–6)", desc: "Interactive games for letters א–ת and final letters (סופיות)", page: "Games", url: "games.html", keywords: "games alef bet letters sofiot final" },
-      { title: "Nekudot Vowel Games (7–12)", desc: "Kamatz, Patach, Tzere, Segol, Chirik, Cholam & Shuruk games", page: "Games", url: "games.html", keywords: "games vowels nekudot kamatz patach chirik cholam" },
-      { title: "Vocabulary & Colors Games (13–21)", desc: "Classroom, colors, numbers 1–10, family, foods & animals", page: "Games", url: "games.html", keywords: "games vocabulary colors numbers family foods animals" },
-      { title: "Jewish Holidays & Memory Games (22–30)", desc: "Shabbat, Rosh Hashanah, Sukkot, Chanukah, Purim & Pesach", page: "Games", url: "games.html", keywords: "games holidays shabbat rosh hashanah sukkot chanukah purim pesach memory" },
-      { title: "Interactive Hebrew Flashcards & Audio", desc: "Flip cards with Hebrew pronunciation & English meanings", page: "Practice", url: "practice.html", keywords: "practice flashcards audio listen shalom sefer morah iparon" },
-      { title: "Hebrew Multiple-Choice Quick Quiz", desc: "Test your Hebrew vocabulary & Alef-Bet knowledge", page: "Practice", url: "practice.html", keywords: "practice quiz test score questions" },
-      { title: "Shabbat Party & Reading Showcase", desc: "Class announcement for this Friday", page: "Main", url: "index.html", keywords: "announcement shabbat party friday showcase" },
-      { title: "Word of the Week: בְּהַצְלָחָה (Behatzlachah)", desc: "Good Luck! Weekly spotlight phrase", page: "Main", url: "index.html", keywords: "word of the week behatzlachah good luck" }
+    const gamesList = [
+      { id: 1, title: "1. Alef-Bet Letters א–ז", topic: "alef-bet", label: "Alef-Bet", color: "btn-blue" },
+      { id: 2, title: "2. Alef-Bet Letters ח–נ", topic: "alef-bet", label: "Alef-Bet", color: "btn-emerald" },
+      { id: 3, title: "3. Alef-Bet Letters ס–ת", topic: "alef-bet", label: "Alef-Bet", color: "btn-purple" },
+      { id: 4, title: "4. Final Letters (סופיות)", topic: "alef-bet", label: "Alef-Bet", color: "btn-amber" },
+      { id: 5, title: "5. Letter Sound Match", topic: "alef-bet", label: "Alef-Bet", color: "btn-rose" },
+      { id: 6, title: "6. Alphabet Order Race", topic: "alef-bet", label: "Alef-Bet", color: "btn-teal" },
+
+      { id: 7, title: "7. Kamatz & Patach (אָ אַ)", topic: "vowels", label: "Vowels / Nekudot", color: "btn-indigo" },
+      { id: 8, title: "8. Tzere & Segol (אֵ אֶ)", topic: "vowels", label: "Vowels / Nekudot", color: "btn-orange" },
+      { id: 9, title: "9. Chirik Vowel (אִ)", topic: "vowels", label: "Vowels / Nekudot", color: "btn-cyan" },
+      { id: 10, title: "10. Cholam Vowel (אֹ אוֹ)", topic: "vowels", label: "Vowels / Nekudot", color: "btn-pink" },
+      { id: 11, title: "11. Shuruk & Kubutz (אוּ אֻ)", topic: "vowels", label: "Vowels / Nekudot", color: "btn-lime" },
+      { id: 12, title: "12. Syllable Builder", topic: "vowels", label: "Vowels / Nekudot", color: "btn-blue" },
+
+      { id: 13, title: "13. Classroom Words (בַּכִּתָּה)", topic: "vocabulary", label: "Vocabulary", color: "btn-emerald" },
+      { id: 14, title: "14. Colors in Hebrew (צְבָעִים)", topic: "vocabulary", label: "Vocabulary", color: "btn-purple" },
+      { id: 15, title: "15. Numbers 1–10 (מִסְפָּרִים)", topic: "vocabulary", label: "Vocabulary", color: "btn-amber" },
+      { id: 16, title: "16. Family Members (מִשְׁפָּחָה)", topic: "vocabulary", label: "Vocabulary", color: "btn-rose" },
+      { id: 17, title: "17. Foods & Fruits (אֹכֶל)", topic: "vocabulary", label: "Vocabulary", color: "btn-teal" },
+      { id: 18, title: "18. Animals (חַיּוֹת)", topic: "vocabulary", label: "Vocabulary", color: "btn-indigo" },
+      { id: 19, title: "19. Days of the Week", topic: "vocabulary", label: "Vocabulary", color: "btn-orange" },
+      { id: 20, title: "20. Weather & Seasons", topic: "vocabulary", label: "Vocabulary", color: "btn-cyan" },
+      { id: 21, title: "21. Action Verbs", topic: "vocabulary", label: "Vocabulary", color: "btn-pink" },
+
+      { id: 22, title: "22. Shabbat Table Match", topic: "holidays", label: "Holidays & Shabbat", color: "btn-lime" },
+      { id: 23, title: "23. Rosh Hashanah & Yom Kippur", topic: "holidays", label: "Holidays & Shabbat", color: "btn-blue" },
+      { id: 24, title: "24. Sukkot & Simchat Torah", topic: "holidays", label: "Holidays & Shabbat", color: "btn-emerald" },
+      { id: 25, title: "25. Chanukah Dreidel Quiz", topic: "holidays", label: "Holidays & Shabbat", color: "btn-purple" },
+      { id: 26, title: "26. Tu BiShvat Trees", topic: "holidays", label: "Holidays & Shabbat", color: "btn-amber" },
+      { id: 27, title: "27. Purim Megillah Match", topic: "holidays", label: "Holidays & Shabbat", color: "btn-rose" },
+      { id: 28, title: "28. Pesach Seder Order", topic: "holidays", label: "Holidays & Shabbat", color: "btn-teal" },
+      { id: 29, title: "29. Yom Ha'atzmaut Israel", topic: "holidays", label: "Holidays & Shabbat", color: "btn-indigo" },
+      { id: 30, title: "30. Hebrew Memory Challenge", topic: "holidays", label: "All Topics", color: "btn-orange" }
     ];
 
-    const searchForm = document.getElementById('siteSearchForm');
-    const searchInput = document.getElementById('siteSearchInput');
-    const resultsBox = document.getElementById('searchResultsBox');
-    const resultsList = document.getElementById('searchResultsList');
-    const resultsCountText = document.getElementById('resultsCountText');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const tbody = document.getElementById("gamesTbody");
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+    function renderGamesGrid(activeTopic = "all") {
+      tbody.innerHTML = "";
+      for (let row = 0; row < 10; row++) {
+        const tr = document.createElement("tr");
+        for (let col = 0; col < 3; col++) {
+          const idx = row * 3 + col;
+          const game = gamesList[idx];
+          const td = document.createElement("td");
+
+          if (game) {
+            const isMatch = activeTopic === "all" || game.topic === activeTopic;
+            if (!isMatch) td.classList.add("hidden-cell");
+
+            const a = document.createElement("a");
+            a.href = `play.html?id=${game.id}`;
+            a.className = `game-btn ${game.color}`;
+            a.textContent = game.title;
+            td.appendChild(a);
+          }
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
     }
 
-    function runSiteSearch() {
-      const query = searchInput.value.toLowerCase().trim();
-      if (typeof window.filterPageContent === 'function') {
-        window.filterPageContent(query);
-      }
-      if (!query) {
-        resultsBox.classList.remove('open');
-        resultsList.innerHTML = '';
+    // Topic Filter Pills
+    document.querySelectorAll(".topic-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGamesGrid(btn.getAttribute("data-topic"));
+      });
+    });
+
+    // Live Search Results Box matching classwork.html
+    const searchInput = document.getElementById("searchInput");
+    const searchResultsBox = document.getElementById("searchResultsBox");
+    const searchResultsList = document.getElementById("searchResultsList");
+    const searchResultsCount = document.getElementById("searchResultsCount");
+
+    function runSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) {
+        clearSearch();
         return;
       }
-      const matches = siteIndex.filter(entry =>
-        entry.title.toLowerCase().includes(query) ||
-        entry.desc.toLowerCase().includes(query) ||
-        entry.page.toLowerCase().includes(query) ||
-        entry.keywords.toLowerCase().includes(query)
+
+      const matches = gamesList.filter(g =>
+        g.title.toLowerCase().includes(q) ||
+        g.label.toLowerCase().includes(q)
       );
-      resultsCountText.textContent = matches.length === 1
-        ? '1 result found across site'
-        : `${matches.length} results found across site`;
+
+      searchResultsBox.classList.add("open");
+      searchResultsList.innerHTML = "";
+
       if (matches.length === 0) {
-        resultsList.innerHTML = `<li class="no-results-msg">No matches found for "<strong>${escapeHtml(searchInput.value)}</strong>".</li>`;
-      } else {
-        resultsList.innerHTML = matches.map(item => `
-          <li class="search-result-item">
-            <a href="${item.url}">
-              <div class="result-info">
-                <strong>${item.title}</strong>
-                <span>${item.desc}</span>
-              </div>
-              <span class="result-page-badge">${item.page}</span>
-            </a>
-          </li>
-        `).join('');
+        searchResultsCount.textContent = "Search Results (0)";
+        searchResultsList.innerHTML = `<li class="no-results-msg">No games found for "${rawQuery}"</li>`;
+        return;
       }
-      resultsBox.classList.add('open');
+
+      searchResultsCount.textContent = `Search Results (${matches.length})`;
+      matches.forEach(g => {
+        const li = document.createElement("li");
+        li.className = "search-result-item";
+        li.innerHTML = `
+          <a href="play.html?id=${g.id}">
+            <div class="result-info">
+              <strong>${g.title}</strong>
+              <span>Click to play with Israeli Hebrew audio</span>
+            </div>
+            <span class="result-page-badge">${g.label}</span>
+          </a>
+        `;
+        searchResultsList.appendChild(li);
+      });
     }
 
-    searchInput.addEventListener('input', runSiteSearch);
-    searchForm.addEventListener('submit', (e) => { e.preventDefault(); runSiteSearch(); });
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      runSiteSearch();
-      searchInput.focus();
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runSearch(searchInput.value);
     });
+
+    searchInput.addEventListener("input", () => {
+      if (searchInput.value.trim() === "") {
+        clearSearch();
+      } else {
+        runSearch(searchInput.value);
+      }
+    });
+
+    function clearSearch() {
+      searchInput.value = "";
+      searchResultsBox.classList.remove("open");
+      searchResultsList.innerHTML = "";
+    }
+
+    renderGamesGrid("all");
   </script>
+
 </body>
 </html>
