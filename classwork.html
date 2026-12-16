@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classwork - Morah Orna Hebrew class</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    /* 1. Top Logo Bar with Background Image */
+    .logo-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      padding: 20px 24px 20px 132px;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.35)), url('logo-bg.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .bsd-tag {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+
+    .profile-link {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .profile-photo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.03);
+      border-color: #60a5fa;
+    }
+
+    .brand-logo {
+      font-family: 'Fredoka', "Arial Rounded MT Bold", "Trebuchet MS", cursive, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      background-color: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .brand-logo:hover {
+      background-color: rgba(15, 23, 42, 0.4);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .logo-bar {
+        padding: 38px 16px 20px 116px;
+      }
+
+      .profile-link {
+        left: 14px;
+      }
+
+      .brand-logo {
+        font-size: 1rem;
+        padding: 8px 16px;
+      }
+    }
+
+    /* 2. Middle Search Bar */
+    .search-bar {
+      position: relative;
+      background-color: #f1f3f5;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .search-form {
+      display: flex;
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .search-form input {
+      flex: 1;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 1px solid #ced4da;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .search-form input:focus {
+      border-color: #2563eb;
+    }
+
+    .search-form button {
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: 1px solid #2563eb;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+    }
+
+    .search-form button:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Live Search Results Box */
+    .search-results-box {
+      display: none;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 10px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .search-results-box.open {
+      display: block;
+    }
+
+    .search-results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .clear-search-btn {
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-search-btn:hover {
+      text-decoration: underline;
+    }
+
+    .search-results-list {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .search-result-item a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: #1e293b;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.15s;
+    }
+
+    .search-result-item:last-child a {
+      border-bottom: none;
+    }
+
+    .search-result-item a:hover {
+      background-color: #eff6ff;
+    }
+
+    .result-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .result-info span {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .result-page-badge {
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background-color: #e0e7ff;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .no-results-msg {
+      padding: 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    /* 3. Bottom Colorful Navigation Bar */
+    .nav-bar {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+      padding: 8px 24px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .nav-bar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-bar a {
+      display: block;
+      padding: 10px 20px;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Fredoka', "Inter", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .nav-main { background-color: #2563eb; }
+    .nav-classwork { background-color: #0d9488; }
+    .nav-homework { background-color: #16a34a; }
+    .nav-games { background-color: #f59e0b; }
+    .nav-practice { background-color: #8b5cf6; }
+
+    .nav-bar a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+      filter: brightness(1.07);
+    }
+
+    .nav-bar a.active {
+      outline: 3px solid #ffffff;
+      outline-offset: -3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+
+    main h1 {
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .page-subtitle {
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .topic-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .topic-btn { padding: 8px 16px; font-family: inherit; font-size: 0.9rem; font-weight: 500; color: #334155; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer; transition: all 0.2s; }
+    .topic-btn:hover { border-color: #0d9488; color: #0d9488; }
+    .topic-btn.active { background-color: #0d9488; color: #ffffff; border-color: #0d9488; }
+    .table-wrapper { background-color: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background-color: #f1f5f9; border-bottom: 2px solid #e2e8f0; }
+    th { padding: 14px 16px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; }
+    td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: #f8fafc; }
+    .unit-badge { display: inline-block; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; border-radius: 6px; background-color: #ccfbf1; color: #0f766e; white-space: nowrap; }
+    .resource-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .resource-links a { display: inline-block; padding: 6px 12px; font-size: 0.85rem; font-weight: 500; color: #0f766e; background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; text-decoration: none; transition: background-color 0.2s; white-space: nowrap; }
+    .resource-links a:hover { background-color: #ccfbf1; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-bar">
+      <span class="bsd-tag" dir="rtl" lang="he">בס"ד</span>
+      <a href="#profile" class="profile-link" aria-label="User Profile">
+        <img src="profile.jpg" alt="Profile Photo" class="profile-photo" />
+      </a>
+      <a href="index.html" class="brand-logo">Welcome to Morah Orna Hebrew class</a>
+    </div>
+
+    <div class="search-bar">
+      <form class="search-form" id="siteSearchForm" role="search">
+        <input type="search" id="siteSearchInput" placeholder="Search lessons, homework, games, or Hebrew words..." aria-label="Search site" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="search-results-box" id="searchResultsBox" aria-live="polite">
+        <div class="search-results-header">
+          <span id="resultsCountText">Search Results</span>
+          <button type="button" class="clear-search-btn" id="clearSearchBtn">Clear</button>
+        </div>
+        <ul class="search-results-list" id="searchResultsList"></ul>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html" class="nav-main">Main</a></li>
+        <li><a href="classwork.html" class="nav-classwork active">Classwork</a></li>
+        <li><a href="homework.html" class="nav-homework">Homework</a></li>
+        <li><a href="games.html" class="nav-games">Games</a></li>
+        <li><a href="practice.html" class="nav-practice">Practice</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Classwork</h1>
+    <p class="page-subtitle">Browse weekly Hebrew lessons, handouts, and classroom slides.</p>
+    <div class="topic-menu" role="group" aria-label="Filter classwork by topic">
+      <button class="topic-btn active" data-filter="all">All Topics</button>
+      <button class="topic-btn" data-filter="alef-bet">Alef-Bet &amp; Nekudot</button>
+      <button class="topic-btn" data-filter="vocabulary">Vocabulary</button>
+      <button class="topic-btn" data-filter="holidays">Holidays &amp; Parasha</button>
+      <button class="topic-btn" data-filter="reading">Reading</button>
+    </div>
+    <div class="table-wrapper">
+      <table id="classworkTable">
+        <thead>
+          <tr><th>Date</th><th>Topic</th><th>Lesson Title</th><th>Materials &amp; Links</th></tr>
+        </thead>
+        <tbody>
+          <tr data-topic="alef-bet"><td>Dec 15</td><td><span class="unit-badge">Alef-Bet</span></td><td>Letters א – ה &amp; Kamatz / Patach Vowels</td><td><div class="resource-links"><a href="files/lesson1-worksheet.pdf" target="_blank">Worksheet (PDF)</a><a href="files/lesson1-slides.pdf" target="_blank">Class Slides</a></div></td></tr>
+          <tr data-topic="vocabulary"><td>Dec 10</td><td><span class="unit-badge">Vocabulary</span></td><td>Classroom Objects (בַּכִּתָּה)</td><td><div class="resource-links"><a href="files/classroom-vocab.pdf" target="_blank">Word List</a><a href="practice.html">Flashcards</a></div></td></tr>
+          <tr data-topic="holidays"><td>Dec 04</td><td><span class="unit-badge">Holidays</span></td><td>Chanukah Story &amp; Blessings</td><td><div class="resource-links"><a href="files/chanukah-guide.pdf" target="_blank">Reading Sheet</a><a href="games.html">Chanukah Game</a></div></td></tr>
+          <tr data-topic="reading"><td>Nov 26</td><td><span class="unit-badge">Reading</span></td><td>Short Story: שָׁלוֹם כִּתָּה א׳</td><td><div class="resource-links"><a href="files/shalom-kita.pdf" target="_blank">Story PDF</a><a href="files/shalom-audio.mp3" target="_blank">Listen Audio</a></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    const filterButtons = document.querySelectorAll('.topic-btn');
+    const cwRows = document.querySelectorAll('#classworkTable tbody tr');
+    let currentTopic = 'all';
+    window.filterPageContent = function(query) {
+      cwRows.forEach(row => {
+        const matchesTopic = currentTopic === 'all' || row.dataset.topic === currentTopic;
+        const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
+        row.style.display = (matchesTopic && matchesSearch) ? '' : 'none';
+      });
+    };
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTopic = btn.dataset.filter;
+        window.filterPageContent(document.getElementById('siteSearchInput').value.toLowerCase().trim());
+      });
+    });
+  </script>
+
+  <script>
+    const siteIndex = [
+      { title: "Letters א – ה & Kamatz / Patach Vowels", desc: "Classwork lesson, PDF worksheet & class slides", page: "Classwork", url: "classwork.html", keywords: "alef bet nekudot vowels kamatz patach worksheet slides pdf" },
+      { title: "Classroom Objects (בַּכִּתָּה)", desc: "Vocabulary word list & flashcards", page: "Classwork", url: "classwork.html", keywords: "vocabulary bakita classroom objects book pencil teacher" },
+      { title: "Chanukah Story & Blessings", desc: "Holiday reading sheet & Chanukah game", page: "Classwork", url: "classwork.html", keywords: "holidays chanukah blessings story parasha" },
+      { title: "Short Story: שָׁלוֹם כִּתָּה א׳", desc: "Reading story PDF & audio recording", page: "Classwork", url: "classwork.html", keywords: "reading shalom kita audio story" },
+      { title: "Alef-Bet & Handwriting Homework", desc: "Letters א – ה tracing sheet & vowel matching (Due Friday)", page: "Homework", url: "homework.html", keywords: "homework tracing handwriting letters vowels friday" },
+      { title: "Hebrew Reading & Parent Reading Log", desc: "Weekly reading passage & parent signature log (Due Thursday)", page: "Homework", url: "homework.html", keywords: "homework reading log parent folder thursday" },
+      { title: "Vocabulary & Words Homework", desc: "Classroom objects word sheet & online flashcards", page: "Homework", url: "homework.html", keywords: "homework vocabulary words sheet flashcards" },
+      { title: "Parasha & Holidays Family Sheet", desc: "Weekly Torah portion questions & holiday matching", page: "Homework", url: "homework.html", keywords: "homework parasha torah holidays shabbat" },
+      { title: "Alef-Bet Letter Games (1–6)", desc: "Interactive games for letters א–ת and final letters (סופיות)", page: "Games", url: "games.html", keywords: "games alef bet letters sofiot final" },
+      { title: "Nekudot Vowel Games (7–12)", desc: "Kamatz, Patach, Tzere, Segol, Chirik, Cholam & Shuruk games", page: "Games", url: "games.html", keywords: "games vowels nekudot kamatz patach chirik cholam" },
+      { title: "Vocabulary & Colors Games (13–21)", desc: "Classroom, colors, numbers 1–10, family, foods & animals", page: "Games", url: "games.html", keywords: "games vocabulary colors numbers family foods animals" },
+      { title: "Jewish Holidays & Memory Games (22–30)", desc: "Shabbat, Rosh Hashanah, Sukkot, Chanukah, Purim & Pesach", page: "Games", url: "games.html", keywords: "games holidays shabbat rosh hashanah sukkot chanukah purim pesach memory" },
+      { title: "Interactive Hebrew Flashcards & Audio", desc: "Flip cards with Hebrew pronunciation & English meanings", page: "Practice", url: "practice.html", keywords: "practice flashcards audio listen shalom sefer morah iparon" },
+      { title: "Hebrew Multiple-Choice Quick Quiz", desc: "Test your Hebrew vocabulary & Alef-Bet knowledge", page: "Practice", url: "practice.html", keywords: "practice quiz test score questions" },
+      { title: "Shabbat Party & Reading Showcase", desc: "Class announcement for this Friday", page: "Main", url: "index.html", keywords: "announcement shabbat party friday showcase" },
+      { title: "Word of the Week: בְּהַצְלָחָה (Behatzlachah)", desc: "Good Luck! Weekly spotlight phrase", page: "Main", url: "index.html", keywords: "word of the week behatzlachah good luck" }
+    ];
+
+    const searchForm = document.getElementById('siteSearchForm');
+    const searchInput = document.getElementById('siteSearchInput');
+    const resultsBox = document.getElementById('searchResultsBox');
+    const resultsList = document.getElementById('searchResultsList');
+    const resultsCountText = document.getElementById('resultsCountText');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function runSiteSearch() {
+      const query = searchInput.value.toLowerCase().trim();
+      if (typeof window.filterPageContent === 'function') {
+        window.filterPageContent(query);
+      }
+      if (!query) {
+        resultsBox.classList.remove('open');
+        resultsList.innerHTML = '';
+        return;
+      }
+      const matches = siteIndex.filter(entry =>
+        entry.title.toLowerCase().includes(query) ||
+        entry.desc.toLowerCase().includes(query) ||
+        entry.page.toLowerCase().includes(query) ||
+        entry.keywords.toLowerCase().includes(query)
+      );
+      resultsCountText.textContent = matches.length === 1
+        ? '1 result found across site'
+        : `${matches.length} results found across site`;
+      if (matches.length === 0) {
+        resultsList.innerHTML = `<li class="no-results-msg">No matches found for "<strong>${escapeHtml(searchInput.value)}</strong>".</li>`;
+      } else {
+        resultsList.innerHTML = matches.map(item => `
+          <li class="search-result-item">
+            <a href="${item.url}">
+              <div class="result-info">
+                <strong>${item.title}</strong>
+                <span>${item.desc}</span>
+              </div>
+              <span class="result-page-badge">${item.page}</span>
+            </a>
+          </li>
+        `).join('');
+      }
+      resultsBox.classList.add('open');
+    }
+
+    searchInput.addEventListener('input', runSiteSearch);
+    searchForm.addEventListener('submit', (e) => { e.preventDefault(); runSiteSearch(); });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      runSiteSearch();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
