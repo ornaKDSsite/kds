@@ -669,7 +669,9 @@
       <button class="topic-btn" onclick="filterTopic('Classroom', this)">Classroom</button>
       <button class="topic-btn" onclick="filterTopic('Family & Home', this)">Family &amp; Home</button>
       <button class="topic-btn" onclick="filterTopic('Holidays & Shabbat', this)">Holidays &amp; Shabbat</button>
+      <button class="topic-btn" onclick="filterTopic('Pronouns', this)">Pronouns</button>
     </div>
+
 
     <!-- Flashcard Mode -->
     <div class="flashcard-container" id="flashcardContainer">
@@ -745,8 +747,19 @@
       { hebrew: "חַלָּה", translit: "Challah", english: "Challah Bread", topic: "Holidays & Shabbat" },
       { hebrew: "שׁוֹפָר", translit: "Shofar", english: "Ram's Horn", topic: "Holidays & Shabbat" },
       { hebrew: "חֲנֻכִּיָּה", translit: "Chanukiyah", english: "Chanukah Menorah", topic: "Holidays & Shabbat" },
-      { hebrew: "תּוֹדָה", translit: "Todah", english: "Thank You", topic: "Holidays & Shabbat" }
+      { hebrew: "תּוֹדָה", translit: "Todah", english: "Thank You", topic: "Holidays & Shabbat" },
+      { hebrew: "אֲנִי", translit: "Ani", english: "I", topic: "Pronouns" },
+      { hebrew: "אַתָּה", translit: "Atah", english: "You (m. singular)", topic: "Pronouns" },
+      { hebrew: "אַתְּ", translit: "At", english: "You (f. singular)", topic: "Pronouns" },
+      { hebrew: "הוּא", translit: "Hu", english: "He", topic: "Pronouns" },
+      { hebrew: "הִיא", translit: "Hi", english: "She", topic: "Pronouns" },
+      { hebrew: "אֲנַחְנוּ", translit: "Anachnu", english: "We", topic: "Pronouns" },
+      { hebrew: "אַתֶּם", translit: "Atem", english: "You all (m. plural)", topic: "Pronouns" },
+      { hebrew: "אַתֶּן", translit: "Aten", english: "You all (f. plural)", topic: "Pronouns" },
+      { hebrew: "הֵם", translit: "Hem", english: "They (m. plural)", topic: "Pronouns" },
+      { hebrew: "הֵן", translit: "Hen", english: "They (f. plural)", topic: "Pronouns" }
     ];
+
 
     let activeDeck = [...vocabList];
     let currentIndex = 0;
