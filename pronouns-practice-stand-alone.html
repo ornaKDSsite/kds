@@ -99,6 +99,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
       position: relative;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .flashcard:hover {
@@ -173,6 +174,7 @@
       font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .ctrl-btn:hover {
@@ -205,10 +207,11 @@
       color: #047857;
       border: 1px solid #a7f3d0;
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 6px 12px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .mini-audio-btn:hover {
@@ -405,6 +408,9 @@
     </div>
   </div>
 
+  <!-- Reusable audio element for Apple Safari / iOS -->
+  <audio id="sharedAudioPlayer" preload="none" playsinline referrerpolicy="no-referrer"></audio>
+
   <script>
     const pronounsList = [
       { hebrew: "אֲנִי", translit: "Ani", english: "I", topic: "Pronouns" },
@@ -429,33 +435,28 @@
     let score = 0;
     let answered = false;
 
-    let currentAudio = null;
+    const sharedPlayer = document.getElementById("sharedAudioPlayer");
 
     function speakHebrew(text) {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
 
       const encoded = encodeURIComponent(text);
-      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=iw&client=tw-ob`;
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=he&client=tw-ob`;
 
       try {
-        const audio = new Audio();
-        audio.referrerPolicy = "no-referrer";
-        audio.src = ttsUrl;
-        currentAudio = audio;
+        sharedPlayer.pause();
+        sharedPlayer.currentTime = 0;
+        sharedPlayer.src = ttsUrl;
 
-        const playPromise = audio.play();
+        const playPromise = sharedPlayer.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
             fallbackSpeechSynthesis(text);
           });
         }
-        audio.onerror = () => {
+        sharedPlayer.onerror = () => {
           fallbackSpeechSynthesis(text);
         };
       } catch (e) {
@@ -466,19 +467,24 @@
     function fallbackSpeechSynthesis(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
+
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "he-IL";
       utterance.rate = 0.85;
 
       const voices = window.speechSynthesis.getVoices();
-      const hebVoice = voices.find((v) => v.lang && (v.lang.includes("he") || v.lang.includes("iw")));
+      const hebVoice = voices.find((v) => v.lang && (v.lang.toLowerCase().includes("he") || v.lang.toLowerCase().includes("iw")));
       if (hebVoice) {
         utterance.voice = hebVoice;
       }
+
+      // Keep reference to prevent Safari garbage collection bug
+      window._currentUtterance = utterance;
       window.speechSynthesis.speak(utterance);
     }
 
     if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => {
         window.speechSynthesis.getVoices();
       };
