@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Morah Orna Hebrew Class - Pronouns Practice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .header-banner h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header-banner p {
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .mode-btn:hover:not(.active) {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    /* Flashcard Section */
+    .card-stage {
+      perspective: 1000px;
+      margin-bottom: 18px;
+    }
+
+    .flashcard {
+      background: #ffffff;
+      border-radius: 20px;
+      min-height: 270px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 2px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .counter {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: #64748b;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hebrew-word {
+      font-size: 4.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      direction: rtl;
+      margin: 12px 0;
+      line-height: 1.25;
+    }
+
+    .translit-text {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 8px;
+    }
+
+    .english-text {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .hint-text {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .ctrl-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .ctrl-btn.primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #1d4ed8;
+    }
+
+    .ctrl-btn.audio-btn {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .ctrl-btn.audio-btn:hover {
+      background: #d1fae5;
+    }
+
+    .mini-audio-btn {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-audio-btn:hover {
+      background: #d1fae5;
+    }
+
+    /* Quiz Section */
+    .quiz-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 2px solid #e2e8f0;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      font-weight: 700;
+      min-height: 24px;
+      font-size: 1rem;
+    }
+
+    /* Reference Table */
+    .ref-section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .ref-section h2 {
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td.heb-cell {
+      font-size: 1.55rem;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      color: #1d4ed8;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-banner">
+      <h1>Hebrew Pronouns Practice</h1>
+      <p>Morah Orna Hebrew Class • Standalone Study &amp; Quiz</p>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnFlashcardMode" onclick="setMode('flashcards')">Flashcards</button>
+      <button class="mode-btn" id="btnQuizMode" onclick="setMode('quiz')">Quick Quiz</button>
+    </div>
+
+    <!-- Flashcard View -->
+    <div id="flashcardView">
+      <div class="card-stage">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <span class="badge">Pronouns</span>
+          <span class="counter" id="cardCounter">1 / 10</span>
+          <div id="cardFront">
+            <div class="hebrew-word" id="frontHebrew">אֲנִי</div>
+            <div class="hint-text">Click card to flip for meaning</div>
+          </div>
+          <div id="cardBack" class="hidden">
+            <div class="translit-text" id="backTranslit">Ani</div>
+            <div class="english-text" id="backEnglish">I</div>
+            <div class="hint-text">Click card to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="ctrl-btn" onclick="prevCard()">&#8592; Previous</button>
+        <button class="ctrl-btn audio-btn" onclick="speakCurrent()">&#128266; Listen</button>
+        <button class="ctrl-btn" onclick="shuffleCards()">Shuffle</button>
+        <button class="ctrl-btn primary" onclick="nextCard()">Next &#8594;</button>
+      </div>
+    </div>
+
+    <!-- Quiz View -->
+    <div id="quizView" class="hidden">
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <span id="quizProgress">Question 1 of 10</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="hebrew-word" id="quizHebrew">אֲנִי</div>
+        <button class="ctrl-btn audio-btn" onclick="speakQuizWord()">&#128266; Hear Word</button>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div style="margin-top: 16px;">
+          <button class="ctrl-btn primary hidden" id="nextQuizBtn" onclick="nextQuizQuestion()">Next Question &#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference List -->
+    <div class="ref-section">
+      <h2>All 10 Hebrew Pronouns</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>English</th>
+            <th>Pronunciation</th>
+            <th>Audio</th>
+            <th style="text-align: right;">Hebrew</th>
+          </tr>
+        </thead>
+        <tbody id="refTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const pronounsList = [
+      { hebrew: "אֲנִי", translit: "Ani", english: "I", topic: "Pronouns" },
+      { hebrew: "אַתָּה", translit: "Atah", english: "You (m. singular)", topic: "Pronouns" },
+      { hebrew: "אַתְּ", translit: "At", english: "You (f. singular)", topic: "Pronouns" },
+      { hebrew: "הוּא", translit: "Hu", english: "He", topic: "Pronouns" },
+      { hebrew: "הִיא", translit: "Hi", english: "She", topic: "Pronouns" },
+      { hebrew: "אֲנַחְנוּ", translit: "Anachnu", english: "We", topic: "Pronouns" },
+      { hebrew: "אַתֶּם", translit: "Atem", english: "You all (m. plural)", topic: "Pronouns" },
+      { hebrew: "אַתֶּן", translit: "Aten", english: "You all (f. plural)", topic: "Pronouns" },
+      { hebrew: "הֵם", translit: "Hem", english: "They (m. plural)", topic: "Pronouns" },
+      { hebrew: "הֵן", translit: "Hen", english: "They (f. plural)", topic: "Pronouns" }
+    ];
+
+    let deck = [...pronounsList];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    // Quiz state
+    let quizDeck = [];
+    let quizIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    let currentAudio = null;
+
+    function speakHebrew(text) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const encoded = encodeURIComponent(text);
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=iw&client=tw-ob`;
+
+      try {
+        const audio = new Audio();
+        audio.referrerPolicy = "no-referrer";
+        audio.src = ttsUrl;
+        currentAudio = audio;
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            fallbackSpeechSynthesis(text);
+          });
+        }
+        audio.onerror = () => {
+          fallbackSpeechSynthesis(text);
+        };
+      } catch (e) {
+        fallbackSpeechSynthesis(text);
+      }
+    }
+
+    function fallbackSpeechSynthesis(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "he-IL";
+      utterance.rate = 0.85;
+
+      const voices = window.speechSynthesis.getVoices();
+      const hebVoice = voices.find((v) => v.lang && (v.lang.includes("he") || v.lang.includes("iw")));
+      if (hebVoice) {
+        utterance.voice = hebVoice;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    function speakCurrent() {
+      speakHebrew(deck[currentIndex].hebrew);
+    }
+
+    function speakQuizWord() {
+      if (quizDeck[quizIndex]) {
+        speakHebrew(quizDeck[quizIndex].hebrew);
+      }
+    }
+
+    function renderCard() {
+      const item = deck[currentIndex];
+      document.getElementById("cardCounter").textContent = `${currentIndex + 1} / ${deck.length}`;
+      document.getElementById("frontHebrew").textContent = item.hebrew;
+      document.getElementById("backTranslit").textContent = item.translit;
+      document.getElementById("backEnglish").textContent = item.english;
+
+      isFlipped = false;
+      document.getElementById("cardFront").classList.remove("hidden");
+      document.getElementById("cardBack").classList.add("hidden");
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("cardFront").classList.toggle("hidden", isFlipped);
+      document.getElementById("cardBack").classList.toggle("hidden", !isFlipped);
+    }
+
+    function nextCard() {
+      currentIndex = (currentIndex + 1) % deck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      renderCard();
+    }
+
+    function shuffleCards() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      renderCard();
+    }
+
+    function setMode(mode) {
+      const flashView = document.getElementById("flashcardView");
+      const quizView = document.getElementById("quizView");
+      const btnFlash = document.getElementById("btnFlashcardMode");
+      const btnQuiz = document.getElementById("btnQuizMode");
+
+      if (mode === "flashcards") {
+        flashView.classList.remove("hidden");
+        quizView.classList.add("hidden");
+        btnFlash.classList.add("active");
+        btnQuiz.classList.remove("active");
+      } else {
+        flashView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        btnFlash.classList.remove("active");
+        btnQuiz.classList.add("active");
+        startQuiz();
+      }
+    }
+
+    function startQuiz() {
+      quizDeck = [...pronounsList].sort(() => Math.random() - 0.5);
+      quizIndex = 0;
+      score = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      answered = false;
+      const current = quizDeck[quizIndex];
+      document.getElementById("quizProgress").textContent = `Question ${quizIndex + 1} of ${quizDeck.length}`;
+      document.getElementById("quizScore").textContent = `Score: ${score}`;
+      document.getElementById("quizHebrew").textContent = current.hebrew;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("nextQuizBtn").classList.add("hidden");
+
+      const distractors = pronounsList
+        .filter((item) => item.english !== current.english)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const choices = [current, ...distractors].sort(() => Math.random() - 0.5);
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+
+      choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = choice.english;
+        btn.onclick = () => handleQuizAnswer(btn, choice.english === current.english, current.english);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedBtn, isCorrect, correctAnswer) {
+      if (answered) return;
+      answered = true;
+
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === correctAnswer) {
+          b.classList.add("correct");
+        }
+      });
+
+      const feedback = document.getElementById("quizFeedback");
+      if (isCorrect) {
+        score++;
+        selectedBtn.classList.add("correct");
+        feedback.textContent = "Correct!";
+        feedback.style.color = "#166534";
+      } else {
+        selectedBtn.classList.add("wrong");
+        feedback.textContent = `Not quite — the answer is "${correctAnswer}"`;
+        feedback.style.color = "#991b1b";
+      }
+
+      document.getElementById("quizScore").textContent = `Score: ${score}`;
+      const nextBtn = document.getElementById("nextQuizBtn");
+      nextBtn.textContent = quizIndex + 1 < quizDeck.length ? "Next Question →" : "Restart Quiz";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex + 1 < quizDeck.length) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        startQuiz();
+      }
+    }
+
+    function buildRefTable() {
+      const tbody = document.getElementById("refTableBody");
+      pronounsList.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.english}</td>
+          <td>${item.translit}</td>
+          <td><button class="mini-audio-btn" onclick="speakHebrew('${item.hebrew}')">&#128266; Play</button></td>
+          <td class="heb-cell">${item.hebrew}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderCard();
+    buildRefTable();
+  </script>
+</body>
+</html>
