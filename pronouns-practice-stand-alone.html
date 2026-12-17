@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <title>Morah Orna Hebrew Class - Pronouns Practice</title>
+  <title>Morah Orna Hebrew Class - Pronouns Arcade Game!</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,147 +13,554 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f4f7fb;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fef08a 0%, #bae6fd 50%, #fbcfe8 100%);
+      background-size: 200% 200%;
+      animation: bgShift 14s ease infinite;
+      min-height: 100vh;
       color: #1e293b;
-      line-height: 1.5;
-      padding: 20px 16px 48px;
+      padding: 18px 14px 48px;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .container {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
+    /* Playful Header */
     .header-banner {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #ff6b6b 0%, #f59e0b 50%, #8b5cf6 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 24px 20px;
+      border-radius: 26px;
+      padding: 20px 20px;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 10px 0 rgba(124, 58, 237, 0.25), 0 14px 25px rgba(0, 0, 0, 0.12);
+      border: 4px solid #ffffff;
       margin-bottom: 20px;
+      position: relative;
     }
 
     .header-banner h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
+      font-size: 1.85rem;
+      font-weight: 800;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18);
       margin-bottom: 4px;
     }
 
     .header-banner p {
-      font-size: 1rem;
-      opacity: 0.92;
+      font-size: 1.02rem;
+      font-weight: 600;
+      opacity: 0.96;
     }
 
+    /* Game Mode Tabs */
     .mode-switch {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 20px;
     }
 
     .mode-btn {
-      padding: 10px 20px;
+      padding: 12px 20px;
       border-radius: 999px;
-      border: 2px solid #cbd5e1;
+      border: 3px solid #ffffff;
       background: #ffffff;
       color: #334155;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .mode-btn.active {
-      background: #2563eb;
-      border-color: #2563eb;
+    .mode-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .mode-btn.tab-challenge.active {
+      background: #10b981;
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 5px 0 #047857;
     }
 
-    .mode-btn:hover:not(.active) {
-      border-color: #94a3b8;
-      background: #f8fafc;
+    .mode-btn.tab-memory.active {
+      background: #ec4899;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #be185d;
     }
 
-    /* Flashcard Section */
-    .card-stage {
-      perspective: 1000px;
-      margin-bottom: 18px;
+    .mode-btn.tab-cards.active {
+      background: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1d4ed8;
     }
 
-    .flashcard {
+    /* Scoreboard Pill Bar */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       background: #ffffff;
       border-radius: 20px;
-      min-height: 270px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      border: 2px solid #e2e8f0;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      border: 3px solid #fde047;
+      box-shadow: 0 6px 0 #facc15;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .hud-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fef9c3;
+      color: #854d0e;
+      transition: transform 0.25s ease;
+    }
+
+    .hud-pill.streak {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .hud-pill.stars {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .hud-pop {
+      animation: hudBounce 0.45s ease;
+    }
+
+    @keyframes hudBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.25) rotate(-4deg); }
+      75% { transform: scale(0.95) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Main Game Card Container */
+    .game-panel {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 24px 20px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .game-panel.panel-win {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.3), 0 14px 30px rgba(22, 163, 74, 0.2);
+      animation: panelCelebrate 0.55s ease;
+    }
+
+    .game-panel.panel-oops {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 6px rgba(251, 113, 133, 0.28), 0 14px 30px rgba(225, 29, 72, 0.18);
+      animation: panelShake 0.48s ease;
+    }
+
+    @keyframes panelCelebrate {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.025) translateY(-5px); }
+      65% { transform: scale(0.99) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes panelShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      18% { transform: translateX(-10px) rotate(-1.2deg); }
+      36% { transform: translateX(10px) rotate(1.2deg); }
+      54% { transform: translateX(-8px) rotate(-0.8deg); }
+      72% { transform: translateX(8px) rotate(0.8deg); }
+      90% { transform: translateX(-3px); }
+    }
+
+    /* Animated Mascot Buddy */
+    .mascot-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      position: relative;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .flashcard:hover {
-      border-color: #93c5fd;
-      transform: translateY(-2px);
-    }
-
-    .badge {
-      position: absolute;
-      top: 16px;
-      left: 18px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .counter {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      color: #64748b;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .hebrew-word {
-      font-size: 4.2rem;
-      font-weight: 700;
-      color: #0f172a;
-      direction: rtl;
-      margin: 12px 0;
-      line-height: 1.25;
-    }
-
-    .translit-text {
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: #2563eb;
       margin-bottom: 8px;
     }
 
-    .english-text {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: #0f172a;
+    .mascot-avatar {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      display: inline-block;
+      animation: mascotIdle 2.2s ease-in-out infinite;
+      user-select: none;
     }
 
-    .hint-text {
+    .mascot-avatar.mascot-happy {
+      animation: mascotJumpSpin 0.75s cubic-bezier(0.28, 0.84, 0.42, 1);
+    }
+
+    .mascot-avatar.mascot-dizzy {
+      animation: mascotWobble 0.65s ease;
+    }
+
+    @keyframes mascotIdle {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+
+    @keyframes mascotJumpSpin {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      30% { transform: translateY(-22px) scale(1.3) rotate(-15deg); }
+      60% { transform: translateY(-10px) scale(1.2) rotate(15deg); }
+      80% { transform: translateY(-4px) scale(1.08) rotate(-5deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes mascotWobble {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-22deg) scale(0.92); }
+      40% { transform: rotate(22deg) scale(1.05); }
+      60% { transform: rotate(-16deg) scale(0.95); }
+      80% { transform: rotate(12deg) scale(1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .mascot-bubble {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-top: 4px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .hebrew-spotlight {
+      display: inline-block;
+      background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+      border: 3px dashed #6366f1;
+      border-radius: 24px;
+      padding: 14px 36px;
+      margin: 8px 0 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .hebrew-spotlight.word-pop {
+      animation: wordBounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes wordBounceIn {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hebrew-word {
+      font-size: 4.3rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      direction: rtl;
+      line-height: 1.2;
+    }
+
+    .audio-pill-btn {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #059669;
+      transition: transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .audio-pill-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #059669;
+    }
+
+    /* Colorful Answer Bubbles */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
       margin-top: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .hebrew-word {
+        font-size: 3.5rem;
+      }
+    }
+
+    .option-btn {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      animation: optionSlideIn 0.32s ease backwards;
+    }
+
+    .option-btn:nth-child(1) { background: #3b82f6; box-shadow: 0 6px 0 #1d4ed8; animation-delay: 0.03s; }
+    .option-btn:nth-child(2) { background: #8b5cf6; box-shadow: 0 6px 0 #6d28d9; animation-delay: 0.08s; }
+    .option-btn:nth-child(3) { background: #f59e0b; box-shadow: 0 6px 0 #b45309; animation-delay: 0.13s; }
+    .option-btn:nth-child(4) { background: #ec4899; box-shadow: 0 6px 0 #be185d; animation-delay: 0.18s; }
+
+    @keyframes optionSlideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .option-btn.correct {
+      background: #22c55e !important;
+      box-shadow: 0 6px 0 #15803d !important;
+      animation: bouncePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .option-btn.wrong {
+      background: #ef4444 !important;
+      box-shadow: 0 6px 0 #b91c1c !important;
+      opacity: 0.9;
+      animation: jellyWiggle 0.48s ease !important;
+    }
+
+    @keyframes bouncePop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12) rotate(-2deg); }
+      70% { transform: scale(0.96) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes jellyWiggle {
+      0%, 100% { transform: translateX(0) skewX(0deg); }
+      20% { transform: translateX(-9px) skewX(-6deg); }
+      40% { transform: translateX(9px) skewX(6deg); }
+      60% { transform: translateX(-6px) skewX(-3deg); }
+      80% { transform: translateX(6px) skewX(3deg); }
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      min-height: 32px;
+      padding: 6px 12px;
+      border-radius: 14px;
+    }
+
+    .action-btn {
+      margin-top: 12px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3730a3;
+      animation: bouncePop 0.4s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3730a3;
+    }
+
+    /* Floating Sticker Particles */
+    .floating-sticker {
+      position: fixed;
+      font-size: 2.1rem;
+      pointer-events: none;
+      z-index: 1000;
+      user-select: none;
+      animation: floatUpFade 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      40% {
+        opacity: 1;
+        transform: translate(var(--dx), -55px) scale(1.25) rotate(var(--rot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx) * 1.4), -135px) scale(0.9) rotate(calc(var(--rot) * 1.8));
+      }
+    }
+
+    /* Memory Match Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 580px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 0.95;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      background: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+      box-shadow: 0 6px 0 #7e22ce;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s ease, background 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mem-card:hover:not(.matched):not(.revealed) {
+      transform: translateY(-3px) rotate(1.5deg);
+    }
+
+    .mem-card.face-down::after {
+      content: "⭐";
+      font-size: 2rem;
+    }
+
+    .mem-card.revealed {
+      background: #ffffff;
+      color: #1e293b;
+      border-color: #3b82f6;
+      box-shadow: 0 6px 0 #93c5fd;
+      animation: cardFlipPop 0.28s ease;
+    }
+
+    .mem-card.mem-wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      box-shadow: 0 6px 0 #fca5a5;
+      animation: jellyWiggle 0.45s ease;
+    }
+
+    .mem-card.matched {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #22c55e;
+      box-shadow: 0 5px 0 #86efac;
+      cursor: default;
+      animation: bouncePop 0.45s ease;
+    }
+
+    @keyframes cardFlipPop {
+      0% { transform: scale(0.85) rotateY(70deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+
+    .mem-heb {
+      font-size: 2rem;
+      direction: rtl;
+      color: #1d4ed8;
+    }
+
+    .mem-eng {
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    /* Flashcard View */
+    .flashcard {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border-radius: 26px;
+      min-height: 250px;
+      padding: 28px 20px;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 8px 0 #0284c7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+      margin-bottom: 18px;
+      transition: transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flashcard:active {
+      transform: scale(0.97);
+    }
+
+    .card-counter {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 12px;
+      border-radius: 999px;
       font-size: 0.85rem;
-      color: #94a3b8;
+      font-weight: 800;
+    }
+
+    .translit-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+
+    .english-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f172a;
     }
 
     .controls-row {
@@ -161,145 +568,38 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 28px;
     }
 
-    .ctrl-btn {
+    .nav-pill {
       padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #1e293b;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .ctrl-btn:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
-    }
-
-    .ctrl-btn.primary {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #2563eb;
-    }
-
-    .ctrl-btn.primary:hover {
-      background: #1d4ed8;
-    }
-
-    .ctrl-btn.audio-btn {
-      background: #ecfdf5;
-      color: #047857;
-      border-color: #a7f3d0;
-    }
-
-    .ctrl-btn.audio-btn:hover {
-      background: #d1fae5;
-    }
-
-    .mini-audio-btn {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mini-audio-btn:hover {
-      background: #d1fae5;
-    }
-
-    /* Quiz Section */
-    .quiz-box {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      border: 2px solid #e2e8f0;
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .quiz-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    @media (max-width: 520px) {
-      .quiz-options {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .option-btn {
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
       background: #f8fafc;
       color: #1e293b;
-      font-size: 1rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 #cbd5e1;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: #3b82f6;
-      background: #eff6ff;
+    .nav-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
     }
 
-    .option-btn.correct {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #166534;
-    }
-
-    .option-btn.wrong {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #991b1b;
-    }
-
-    .quiz-feedback {
-      margin-top: 16px;
-      font-weight: 700;
-      min-height: 24px;
-      font-size: 1rem;
-    }
-
-    /* Reference Table */
+    /* Reference Cheat Sheet */
     .ref-section {
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 24px;
       padding: 20px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
     .ref-section h2 {
-      font-size: 1.15rem;
-      color: #0f172a;
+      font-size: 1.25rem;
+      color: #4f46e5;
       margin-bottom: 12px;
       text-align: center;
     }
@@ -310,96 +610,148 @@
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 10px 10px;
       text-align: left;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 2px dashed #f1f5f9;
+      font-weight: 700;
     }
 
     th {
-      background: #f8fafc;
-      color: #475569;
+      color: #64748b;
       font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     td.heb-cell {
-      font-size: 1.55rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 800;
       direction: rtl;
       text-align: right;
-      color: #1d4ed8;
+      color: #2563eb;
+    }
+
+    .mini-play {
+      background: #fef08a;
+      color: #854d0e;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
   <div class="container">
     <div class="header-banner">
-      <h1>Hebrew Pronouns Practice</h1>
-      <p>Morah Orna Hebrew Class • Standalone Study &amp; Quiz</p>
+      <h1>🎈 Hebrew Pronouns Arcade 🎈</h1>
+      <p>Morah Orna Hebrew Class • Play, Listen &amp; Win Stars!</p>
     </div>
 
     <div class="mode-switch">
-      <button class="mode-btn active" id="btnFlashcardMode" onclick="setMode('flashcards')">Flashcards</button>
-      <button class="mode-btn" id="btnQuizMode" onclick="setMode('quiz')">Quick Quiz</button>
+      <button class="mode-btn tab-challenge active" id="btnChallenge" onclick="switchGame('challenge')">🎯 Star Quiz</button>
+      <button class="mode-btn tab-memory" id="btnMemory" onclick="switchGame('memory')">🧩 Memory Match</button>
+      <button class="mode-btn tab-cards" id="btnCards" onclick="switchGame('cards')">🃏 Flip Cards</button>
     </div>
 
-    <!-- Flashcard View -->
-    <div id="flashcardView">
-      <div class="card-stage">
-        <div class="flashcard" id="flashcard" onclick="flipCard()">
-          <span class="badge">Pronouns</span>
-          <span class="counter" id="cardCounter">1 / 10</span>
+    <!-- GAME 1: STAR QUIZ -->
+    <div id="viewChallenge">
+      <div class="hud-bar">
+        <span class="hud-pill" id="quizRound">Round 1 / 10</span>
+        <span class="hud-pill streak" id="quizStreak">🔥 Streak: 0</span>
+        <span class="hud-pill stars" id="quizStars">⭐ Stars: 0</span>
+      </div>
+
+      <div class="game-panel" id="quizPanel">
+        <div class="mascot-stage">
+          <div class="mascot-avatar" id="quizMascot">🦁</div>
+          <div class="mascot-bubble" id="mascotSpeech">Pick the matching English meaning!</div>
+        </div>
+
+        <div class="hebrew-spotlight" id="hebrewSpotlight">
+          <div class="hebrew-word" id="quizHebrew">אֲנִי</div>
+        </div>
+        <div>
+          <button class="audio-pill-btn" onclick="speakHebrew(currentQuizItem.hebrew)">🔊 Hear Pronoun</button>
+        </div>
+
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="feedback-banner" id="quizFeedback"></div>
+        <button class="action-btn hidden" id="nextQuizBtn" onclick="nextQuizTurn()">Next Pronoun 🚀</button>
+      </div>
+    </div>
+
+    <!-- GAME 2: MEMORY MATCH -->
+    <div id="viewMemory" class="hidden">
+      <div class="hud-bar">
+        <span class="hud-pill" id="memPairs">Matched: 0 / 6</span>
+        <span class="hud-pill streak" id="memMoves">Moves: 0</span>
+        <button class="mini-play" onclick="initMemoryGame()">🔄 New Board</button>
+      </div>
+
+      <div class="game-panel" id="memoryPanel">
+        <div class="mascot-stage">
+          <div class="mascot-avatar" id="memMascot">🦉</div>
+          <div class="mascot-bubble" id="memSpeech">Flip two cards to match Hebrew &amp; English!</div>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <div class="feedback-banner" id="memoryFeedback"></div>
+      </div>
+    </div>
+
+    <!-- GAME 3: FLIP CARDS -->
+    <div id="viewCards" class="hidden">
+      <div class="game-panel">
+        <div class="flashcard" onclick="flipCard()">
+          <span class="card-counter" id="cardCounter">1 / 10</span>
           <div id="cardFront">
             <div class="hebrew-word" id="frontHebrew">אֲנִי</div>
-            <div class="hint-text">Click card to flip for meaning</div>
+            <div style="color: #64748b; font-weight: 700; margin-top: 8px;">👆 Tap card to flip!</div>
           </div>
           <div id="cardBack" class="hidden">
             <div class="translit-text" id="backTranslit">Ani</div>
             <div class="english-text" id="backEnglish">I</div>
-            <div class="hint-text">Click card to flip back</div>
+            <div style="color: #64748b; font-weight: 700; margin-top: 10px;">👆 Tap to flip back</div>
           </div>
         </div>
-      </div>
 
-      <div class="controls-row">
-        <button class="ctrl-btn" onclick="prevCard()">&#8592; Previous</button>
-        <button class="ctrl-btn audio-btn" onclick="speakCurrent()">&#128266; Listen</button>
-        <button class="ctrl-btn" onclick="shuffleCards()">Shuffle</button>
-        <button class="ctrl-btn primary" onclick="nextCard()">Next &#8594;</button>
-      </div>
-    </div>
-
-    <!-- Quiz View -->
-    <div id="quizView" class="hidden">
-      <div class="quiz-box">
-        <div class="quiz-top">
-          <span id="quizProgress">Question 1 of 10</span>
-          <span id="quizScore">Score: 0</span>
-        </div>
-        <div class="hebrew-word" id="quizHebrew">אֲנִי</div>
-        <button class="ctrl-btn audio-btn" onclick="speakQuizWord()">&#128266; Hear Word</button>
-        <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
-        <div style="margin-top: 16px;">
-          <button class="ctrl-btn primary hidden" id="nextQuizBtn" onclick="nextQuizQuestion()">Next Question &#8594;</button>
+        <div class="controls-row">
+          <button class="nav-pill" onclick="prevCard()">⬅️ Back</button>
+          <button class="audio-pill-btn" onclick="speakHebrew(deck[cardIdx].hebrew)">🔊 Listen</button>
+          <button class="nav-pill" onclick="shuffleCards()">🔀 Shuffle</button>
+          <button class="nav-pill" onclick="nextCard()">Next ➡️</button>
         </div>
       </div>
     </div>
 
-    <!-- Reference List -->
+    <!-- REFERENCE CHEAT SHEET -->
     <div class="ref-section">
-      <h2>All 10 Hebrew Pronouns</h2>
+      <h2>🌟 Pronoun Sound Board (All 10) 🌟</h2>
       <table>
         <thead>
           <tr>
             <th>English</th>
             <th>Pronunciation</th>
-            <th>Audio</th>
+            <th>Listen</th>
             <th style="text-align: right;">Hebrew</th>
           </tr>
         </thead>
@@ -408,40 +760,176 @@
     </div>
   </div>
 
-  <!-- Reusable audio element for Apple Safari / iOS -->
+  <!-- Apple Safari / iOS compatible audio element -->
   <audio id="sharedAudioPlayer" preload="none" playsinline referrerpolicy="no-referrer"></audio>
 
   <script>
     const pronounsList = [
-      { hebrew: "אֲנִי", translit: "Ani", english: "I", topic: "Pronouns" },
-      { hebrew: "אַתָּה", translit: "Atah", english: "You (m. singular)", topic: "Pronouns" },
-      { hebrew: "אַתְּ", translit: "At", english: "You (f. singular)", topic: "Pronouns" },
-      { hebrew: "הוּא", translit: "Hu", english: "He", topic: "Pronouns" },
-      { hebrew: "הִיא", translit: "Hi", english: "She", topic: "Pronouns" },
-      { hebrew: "אֲנַחְנוּ", translit: "Anachnu", english: "We", topic: "Pronouns" },
-      { hebrew: "אַתֶּם", translit: "Atem", english: "You all (m. plural)", topic: "Pronouns" },
-      { hebrew: "אַתֶּן", translit: "Aten", english: "You all (f. plural)", topic: "Pronouns" },
-      { hebrew: "הֵם", translit: "Hem", english: "They (m. plural)", topic: "Pronouns" },
-      { hebrew: "הֵן", translit: "Hen", english: "They (f. plural)", topic: "Pronouns" }
+      { hebrew: "אֲנִי", translit: "Ani", english: "I" },
+      { hebrew: "אַתָּה", translit: "Atah", english: "You (m. singular)" },
+      { hebrew: "אַתְּ", translit: "At", english: "You (f. singular)" },
+      { hebrew: "הוּא", translit: "Hu", english: "He" },
+      { hebrew: "הִיא", translit: "Hi", english: "She" },
+      { hebrew: "אֲנַחְנוּ", translit: "Anachnu", english: "We" },
+      { hebrew: "אַתֶּם", translit: "Atem", english: "You all (m. plural)" },
+      { hebrew: "אַתֶּן", translit: "Aten", english: "You all (f. plural)" },
+      { hebrew: "הֵם", translit: "Hem", english: "They (m. plural)" },
+      { hebrew: "הֵן", translit: "Hen", english: "They (f. plural)" }
     ];
 
-    let deck = [...pronounsList];
-    let currentIndex = 0;
-    let isFlipped = false;
-
-    // Quiz state
-    let quizDeck = [];
-    let quizIndex = 0;
-    let score = 0;
-    let answered = false;
-
+    /* --- FUNNY WEB AUDIO SOUND EFFECTS (APPLE & WINDOWS FRIENDLY) --- */
     const sharedPlayer = document.getElementById("sharedAudioPlayer");
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    document.addEventListener("pointerdown", () => getAudioContext(), { once: true });
+
+    function playFunnySound(type) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      if (type === "good") {
+        const style = Math.floor(Math.random() * 3);
+
+        if (style === 0) {
+          // 1. Cartoon Boing-Boing + Sparkle Chime!
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.36);
+
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.42);
+
+          const chime = ctx.createOscillator();
+          const cGain = ctx.createGain();
+          chime.type = "triangle";
+          chime.frequency.setValueAtTime(1174.66, now + 0.25);
+          cGain.gain.setValueAtTime(0.2, now + 0.25);
+          cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          chime.connect(cGain);
+          cGain.connect(ctx.destination);
+          chime.start(now + 0.25);
+          chime.stop(now + 0.58);
+
+        } else if (style === 1) {
+          // 2. Joyful Ta-Da Fanfare!
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          const times = [0, 0.08, 0.16, 0.26];
+          const durs = [0.12, 0.12, 0.12, 0.36];
+
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + times[i]);
+            gain.gain.setValueAtTime(0.22, now + times[i]);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + durs[i]);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + times[i]);
+            osc.stop(now + times[i] + durs[i]);
+          });
+
+        } else {
+          // 3. Cheerful Slide Whistle Up + Pop!
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(1250, now + 0.32);
+
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+
+      } else {
+        const style = Math.floor(Math.random() * 3);
+
+        if (style === 0) {
+          // 1. Classic Comedy "Wah-Wah-Wah-Waaaah" Sad Trombone
+          const notes = [311.13, 293.66, 277.18, 261.63];
+          const starts = [0, 0.17, 0.34, 0.51];
+          const lens = [0.15, 0.15, 0.15, 0.45];
+
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + starts[i]);
+            if (i === 3) {
+              osc.frequency.linearRampToValueAtTime(225, now + starts[i] + 0.42);
+            }
+            gain.gain.setValueAtTime(0.11, now + starts[i]);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + starts[i] + lens[i]);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + starts[i]);
+            osc.stop(now + starts[i] + lens[i]);
+          });
+
+        } else if (style === 1) {
+          // 2. Silly Rubbery Boing-Down ("Bwoing-ooop!")
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.16);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.25);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.48);
+
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+
+        } else {
+          // 3. Goofy Slide Whistle Down ("Zzzzuuuup!")
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.42);
+
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        }
+      }
+    }
 
     function speakHebrew(text) {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-
       const encoded = encodeURIComponent(text);
       const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=he&client=tw-ob`;
 
@@ -449,64 +937,397 @@
         sharedPlayer.pause();
         sharedPlayer.currentTime = 0;
         sharedPlayer.src = ttsUrl;
-
-        const playPromise = sharedPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            fallbackSpeechSynthesis(text);
-          });
+        const p = sharedPlayer.play();
+        if (p !== undefined) {
+          p.catch(() => fallbackSpeech(text));
         }
-        sharedPlayer.onerror = () => {
-          fallbackSpeechSynthesis(text);
-        };
+        sharedPlayer.onerror = () => fallbackSpeech(text);
       } catch (e) {
-        fallbackSpeechSynthesis(text);
+        fallbackSpeech(text);
       }
     }
 
-    function fallbackSpeechSynthesis(text) {
+    function fallbackSpeech(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "he-IL";
-      utterance.rate = 0.85;
-
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "he-IL";
+      u.rate = 0.85;
       const voices = window.speechSynthesis.getVoices();
-      const hebVoice = voices.find((v) => v.lang && (v.lang.toLowerCase().includes("he") || v.lang.toLowerCase().includes("iw")));
-      if (hebVoice) {
-        utterance.voice = hebVoice;
-      }
-
-      // Keep reference to prevent Safari garbage collection bug
-      window._currentUtterance = utterance;
-      window.speechSynthesis.speak(utterance);
+      const hv = voices.find(v => v.lang && (v.lang.toLowerCase().includes("he") || v.lang.toLowerCase().includes("iw")));
+      if (hv) u.voice = hv;
+      window._utt = u;
+      window.speechSynthesis.speak(u);
     }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    function speakCurrent() {
-      speakHebrew(deck[currentIndex].hebrew);
-    }
+    /* --- FLOATING EMOJI STICKER BURST --- */
+    function spawnStickerBurst(originEl, isGood) {
+      const goodStickers = ["🌟", "🎉", "🥳", "✨", "👏", "🏆", "💫", "🎈"];
+      const oopsStickers = ["🙈", "😅", "💫", "🤔", "🎈", "🌀"];
+      const pool = isGood ? goodStickers : oopsStickers;
+      const count = isGood ? 8 : 4;
 
-    function speakQuizWord() {
-      if (quizDeck[quizIndex]) {
-        speakHebrew(quizDeck[quizIndex].hebrew);
+      const rect = originEl
+        ? originEl.getBoundingClientRect()
+        : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-sticker";
+        span.textContent = pool[Math.floor(Math.random() * pool.length)];
+
+        const spreadX = (Math.random() - 0.5) * 180;
+        const rot = (Math.random() - 0.5) * 70 + "deg";
+
+        span.style.left = `${centerX + (Math.random() - 0.5) * 40}px`;
+        span.style.top = `${centerY}px`;
+        span.style.setProperty("--dx", `${spreadX}px`);
+        span.style.setProperty("--rot", rot);
+
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1200);
       }
     }
 
+    function pulseElement(el, className, duration = 600) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+      setTimeout(() => el.classList.remove(className), duration);
+    }
+
+    /* --- CONFETTI CELEBRATION --- */
+    function launchConfetti(pieceCount = 85) {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#ff6b6b", "#facc15", "#34d399", "#38bdf8", "#a855f7", "#f472b6"];
+      const pieces = Array.from({ length: pieceCount }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 7 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.8 + 2.5,
+        vx: Math.random() * 2.4 - 1.2
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.vy;
+          p.x += p.vx;
+        });
+        frames++;
+        if (frames < 100) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    /* --- TAB SWITCHING --- */
+    function switchGame(mode) {
+      document.getElementById("viewChallenge").classList.toggle("hidden", mode !== "challenge");
+      document.getElementById("viewMemory").classList.toggle("hidden", mode !== "memory");
+      document.getElementById("viewCards").classList.toggle("hidden", mode !== "cards");
+
+      document.getElementById("btnChallenge").classList.toggle("active", mode === "challenge");
+      document.getElementById("btnMemory").classList.toggle("active", mode === "memory");
+      document.getElementById("btnCards").classList.toggle("active", mode === "cards");
+
+      if (mode === "challenge") initQuizGame();
+      if (mode === "memory") initMemoryGame();
+      if (mode === "cards") renderCard();
+    }
+
+    /* --- GAME 1: STAR QUIZ --- */
+    let quizDeck = [];
+    let quizIdx = 0;
+    let stars = 0;
+    let streak = 0;
+    let quizLocked = false;
+    let currentQuizItem = pronounsList[0];
+
+    const happyMascots = ["🥳", "🤩", "🦁", "🦸", "🎉", "🌟"];
+    const happyQuotes = [
+      "Woohoo! You nailed it!",
+      "Superstar Hebrew!",
+      "Boing! Spot on!",
+      "Kol HaKavod! Amazing!",
+      "High five! Keep rolling!"
+    ];
+
+    const oopsMascots = ["🙈", "😵‍💫", "🙊", "🤔", "😅"];
+    const oopsQuotes = [
+      "Whoopsie! Tricky one!",
+      "Bwoing! Look at the green answer!",
+      "Almost had it! Try the next one!",
+      "Good try! Let's hear it together!"
+    ];
+
+    function initQuizGame() {
+      quizDeck = [...pronounsList].sort(() => Math.random() - 0.5);
+      quizIdx = 0;
+      stars = 0;
+      streak = 0;
+      renderQuizTurn();
+    }
+
+    function renderQuizTurn() {
+      quizLocked = false;
+      currentQuizItem = quizDeck[quizIdx];
+
+      const panel = document.getElementById("quizPanel");
+      panel.classList.remove("panel-win", "panel-oops");
+
+      const mascot = document.getElementById("quizMascot");
+      mascot.textContent = "🦁";
+      mascot.classList.remove("mascot-happy", "mascot-dizzy");
+      document.getElementById("mascotSpeech").textContent = "Pick the matching English meaning!";
+
+      document.getElementById("quizRound").textContent = `Round ${quizIdx + 1} / ${quizDeck.length}`;
+      document.getElementById("quizStreak").textContent = `🔥 Streak: ${streak}`;
+      document.getElementById("quizStars").textContent = `⭐ Stars: ${stars}`;
+      document.getElementById("quizHebrew").textContent = currentQuizItem.hebrew;
+      pulseElement(document.getElementById("hebrewSpotlight"), "word-pop", 450);
+
+      const fb = document.getElementById("quizFeedback");
+      fb.textContent = "";
+      fb.style.background = "transparent";
+      document.getElementById("nextQuizBtn").classList.add("hidden");
+
+      const distractors = pronounsList
+        .filter(p => p.english !== currentQuizItem.english)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const choices = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+
+      choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = c.english;
+        btn.onclick = () => checkQuizChoice(btn, c.english === currentQuizItem.english);
+        box.appendChild(btn);
+      });
+    }
+
+    function checkQuizChoice(btn, isRight) {
+      if (quizLocked) return;
+      quizLocked = true;
+
+      const panel = document.getElementById("quizPanel");
+      const mascot = document.getElementById("quizMascot");
+      const speech = document.getElementById("mascotSpeech");
+      const fb = document.getElementById("quizFeedback");
+
+      const all = document.querySelectorAll(".option-btn");
+      all.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === currentQuizItem.english) b.classList.add("correct");
+      });
+
+      if (isRight) {
+        stars += 10;
+        streak += 1;
+
+        playFunnySound("good");
+        spawnStickerBurst(btn, true);
+        pulseElement(panel, "panel-win", 600);
+        pulseElement(document.getElementById("quizStars"), "hud-pop", 450);
+        pulseElement(document.getElementById("quizStreak"), "hud-pop", 450);
+
+        mascot.textContent = happyMascots[Math.floor(Math.random() * happyMascots.length)];
+        pulseElement(mascot, "mascot-happy", 750);
+        speech.textContent = happyQuotes[Math.floor(Math.random() * happyQuotes.length)];
+
+        fb.textContent = streak >= 3
+          ? `🔥 ${streak} in a row! ${currentQuizItem.hebrew} (${currentQuizItem.translit}) = ${currentQuizItem.english}`
+          : `🌟 Yes! "${currentQuizItem.translit}" means ${currentQuizItem.english}`;
+        fb.style.color = "#15803d";
+        fb.style.background = "#dcfce7";
+
+        if (streak % 3 === 0 || quizIdx === quizDeck.length - 1) {
+          launchConfetti(quizIdx === quizDeck.length - 1 ? 110 : 50);
+        }
+
+        setTimeout(() => speakHebrew(currentQuizItem.hebrew), 520);
+
+      } else {
+        streak = 0;
+        btn.classList.add("wrong");
+
+        playFunnySound("bad");
+        spawnStickerBurst(btn, false);
+        pulseElement(panel, "panel-oops", 500);
+
+        mascot.textContent = oopsMascots[Math.floor(Math.random() * oopsMascots.length)];
+        pulseElement(mascot, "mascot-dizzy", 650);
+        speech.textContent = oopsQuotes[Math.floor(Math.random() * oopsQuotes.length)];
+
+        fb.textContent = `💡 ${currentQuizItem.hebrew} (${currentQuizItem.translit}) means "${currentQuizItem.english}"`;
+        fb.style.color = "#b91c1c";
+        fb.style.background = "#fee2e2";
+
+        setTimeout(() => speakHebrew(currentQuizItem.hebrew), 650);
+      }
+
+      document.getElementById("quizStreak").textContent = `🔥 Streak: ${streak}`;
+      document.getElementById("quizStars").textContent = `⭐ Stars: ${stars}`;
+
+      const nextBtn = document.getElementById("nextQuizBtn");
+      nextBtn.textContent = quizIdx + 1 < quizDeck.length ? "Next Pronoun 🚀" : "🏆 Play Again!";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuizTurn() {
+      if (quizIdx + 1 < quizDeck.length) {
+        quizIdx++;
+        renderQuizTurn();
+      } else {
+        initQuizGame();
+      }
+    }
+
+    /* --- GAME 2: MEMORY MATCH --- */
+    let memCards = [];
+    let flippedIndices = [];
+    let matchedCount = 0;
+    let moveCount = 0;
+    let memBusy = false;
+
+    function initMemoryGame() {
+      const picked = [...pronounsList].sort(() => Math.random() - 0.5).slice(0, 6);
+      const pairs = [];
+      picked.forEach((item, idx) => {
+        pairs.push({ pairId: idx, type: "heb", label: item.hebrew, hebrew: item.hebrew });
+        pairs.push({ pairId: idx, type: "eng", label: item.english, hebrew: item.hebrew });
+      });
+
+      memCards = pairs.sort(() => Math.random() - 0.5);
+      flippedIndices = [];
+      matchedCount = 0;
+      moveCount = 0;
+      memBusy = false;
+
+      document.getElementById("memMascot").textContent = "🦉";
+      document.getElementById("memSpeech").textContent = "Flip two cards to match Hebrew & English!";
+      document.getElementById("memPairs").textContent = "Matched: 0 / 6";
+      document.getElementById("memMoves").textContent = "Moves: 0";
+      document.getElementById("memoryFeedback").textContent = "";
+
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+
+      memCards.forEach((card, i) => {
+        const div = document.createElement("div");
+        div.className = "mem-card face-down";
+        div.id = `mem-${i}`;
+        div.onclick = () => tapMemoryCard(i);
+        grid.appendChild(div);
+      });
+    }
+
+    function tapMemoryCard(index) {
+      if (memBusy || flippedIndices.includes(index)) return;
+      const el = document.getElementById(`mem-${index}`);
+      if (el.classList.contains("matched")) return;
+
+      const card = memCards[index];
+      el.classList.remove("face-down");
+      el.classList.add("revealed");
+      el.innerHTML = card.type === "heb"
+        ? `<span class="mem-heb">${card.label}</span>`
+        : `<span class="mem-eng">${card.label}</span>`;
+
+      if (card.type === "heb") {
+        speakHebrew(card.hebrew);
+      }
+
+      flippedIndices.push(index);
+
+      if (flippedIndices.length === 2) {
+        moveCount++;
+        document.getElementById("memMoves").textContent = `Moves: ${moveCount}`;
+        const [a, b] = flippedIndices;
+        const cardA = document.getElementById(`mem-${a}`);
+        const cardB = document.getElementById(`mem-${b}`);
+        const memMascot = document.getElementById("memMascot");
+        const memSpeech = document.getElementById("memSpeech");
+
+        if (memCards[a].pairId === memCards[b].pairId) {
+          cardA.classList.add("matched");
+          cardB.classList.add("matched");
+          flippedIndices = [];
+          matchedCount++;
+
+          playFunnySound("good");
+          spawnStickerBurst(cardB, true);
+          memMascot.textContent = "🥳";
+          pulseElement(memMascot, "mascot-happy", 700);
+          memSpeech.textContent = "Awesome match! Keep going!";
+          document.getElementById("memPairs").textContent = `Matched: ${matchedCount} / 6`;
+
+          if (matchedCount === 6) {
+            memMascot.textContent = "🏆";
+            memSpeech.textContent = "Board cleared! You are a memory champion!";
+            document.getElementById("memoryFeedback").textContent = `🎉 You matched all 6 pairs in ${moveCount} moves!`;
+            document.getElementById("memoryFeedback").style.color = "#15803d";
+            launchConfetti(100);
+          }
+        } else {
+          memBusy = true;
+          cardA.classList.add("mem-wrong");
+          cardB.classList.add("mem-wrong");
+          playFunnySound("bad");
+          memMascot.textContent = "🙈";
+          pulseElement(memMascot, "mascot-dizzy", 600);
+          memSpeech.textContent = "Not a match — remember where those cards are!";
+
+          setTimeout(() => {
+            [cardA, cardB].forEach(cEl => {
+              cEl.classList.remove("revealed", "mem-wrong");
+              cEl.classList.add("face-down");
+              cEl.innerHTML = "";
+            });
+            flippedIndices = [];
+            memBusy = false;
+          }, 950);
+        }
+      }
+    }
+
+    /* --- GAME 3: FLIP CARDS --- */
+    let deck = [...pronounsList];
+    let cardIdx = 0;
+    let isFlipped = false;
+
     function renderCard() {
-      const item = deck[currentIndex];
-      document.getElementById("cardCounter").textContent = `${currentIndex + 1} / ${deck.length}`;
+      const item = deck[cardIdx];
+      document.getElementById("cardCounter").textContent = `${cardIdx + 1} / ${deck.length}`;
       document.getElementById("frontHebrew").textContent = item.hebrew;
       document.getElementById("backTranslit").textContent = item.translit;
       document.getElementById("backEnglish").textContent = item.english;
-
       isFlipped = false;
       document.getElementById("cardFront").classList.remove("hidden");
       document.getElementById("cardBack").classList.add("hidden");
@@ -519,133 +1340,38 @@
     }
 
     function nextCard() {
-      currentIndex = (currentIndex + 1) % deck.length;
+      cardIdx = (cardIdx + 1) % deck.length;
       renderCard();
     }
 
     function prevCard() {
-      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      cardIdx = (cardIdx - 1 + deck.length) % deck.length;
       renderCard();
     }
 
     function shuffleCards() {
-      for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-      }
-      currentIndex = 0;
+      deck.sort(() => Math.random() - 0.5);
+      cardIdx = 0;
       renderCard();
     }
 
-    function setMode(mode) {
-      const flashView = document.getElementById("flashcardView");
-      const quizView = document.getElementById("quizView");
-      const btnFlash = document.getElementById("btnFlashcardMode");
-      const btnQuiz = document.getElementById("btnQuizMode");
-
-      if (mode === "flashcards") {
-        flashView.classList.remove("hidden");
-        quizView.classList.add("hidden");
-        btnFlash.classList.add("active");
-        btnQuiz.classList.remove("active");
-      } else {
-        flashView.classList.add("hidden");
-        quizView.classList.remove("hidden");
-        btnFlash.classList.remove("active");
-        btnQuiz.classList.add("active");
-        startQuiz();
-      }
-    }
-
-    function startQuiz() {
-      quizDeck = [...pronounsList].sort(() => Math.random() - 0.5);
-      quizIndex = 0;
-      score = 0;
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      answered = false;
-      const current = quizDeck[quizIndex];
-      document.getElementById("quizProgress").textContent = `Question ${quizIndex + 1} of ${quizDeck.length}`;
-      document.getElementById("quizScore").textContent = `Score: ${score}`;
-      document.getElementById("quizHebrew").textContent = current.hebrew;
-      document.getElementById("quizFeedback").textContent = "";
-      document.getElementById("nextQuizBtn").classList.add("hidden");
-
-      const distractors = pronounsList
-        .filter((item) => item.english !== current.english)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
-
-      const choices = [current, ...distractors].sort(() => Math.random() - 0.5);
-      const optionsContainer = document.getElementById("quizOptions");
-      optionsContainer.innerHTML = "";
-
-      choices.forEach((choice) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = choice.english;
-        btn.onclick = () => handleQuizAnswer(btn, choice.english === current.english, current.english);
-        optionsContainer.appendChild(btn);
-      });
-    }
-
-    function handleQuizAnswer(selectedBtn, isCorrect, correctAnswer) {
-      if (answered) return;
-      answered = true;
-
-      const allBtns = document.querySelectorAll(".option-btn");
-      allBtns.forEach((b) => {
-        b.disabled = true;
-        if (b.textContent === correctAnswer) {
-          b.classList.add("correct");
-        }
-      });
-
-      const feedback = document.getElementById("quizFeedback");
-      if (isCorrect) {
-        score++;
-        selectedBtn.classList.add("correct");
-        feedback.textContent = "Correct!";
-        feedback.style.color = "#166534";
-      } else {
-        selectedBtn.classList.add("wrong");
-        feedback.textContent = `Not quite — the answer is "${correctAnswer}"`;
-        feedback.style.color = "#991b1b";
-      }
-
-      document.getElementById("quizScore").textContent = `Score: ${score}`;
-      const nextBtn = document.getElementById("nextQuizBtn");
-      nextBtn.textContent = quizIndex + 1 < quizDeck.length ? "Next Question →" : "Restart Quiz";
-      nextBtn.classList.remove("hidden");
-    }
-
-    function nextQuizQuestion() {
-      if (quizIndex + 1 < quizDeck.length) {
-        quizIndex++;
-        renderQuizQuestion();
-      } else {
-        startQuiz();
-      }
-    }
-
-    function buildRefTable() {
+    /* --- SOUND BOARD TABLE --- */
+    function buildTable() {
       const tbody = document.getElementById("refTableBody");
-      pronounsList.forEach((item) => {
+      pronounsList.forEach(item => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${item.english}</td>
           <td>${item.translit}</td>
-          <td><button class="mini-audio-btn" onclick="speakHebrew('${item.hebrew}')">&#128266; Play</button></td>
+          <td><button class="mini-play" onclick="speakHebrew('${item.hebrew}')">🔊 Play</button></td>
           <td class="heb-cell">${item.hebrew}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    renderCard();
-    buildRefTable();
+    initQuizGame();
+    buildTable();
   </script>
 </body>
 </html>
