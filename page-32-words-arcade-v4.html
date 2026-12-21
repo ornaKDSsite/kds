@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morah Orna Hebrew Class - Page 32 Words Arcade Game!</title>
+<style>
+  :root {
+    --bg-grad-start: #fef08a;
+    --bg-grad-end: #bae6fd;
+    --card-bg: #ffffff;
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --teal: #14b8a6;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #22c55e;
+    --success-bg: #dcfce7;
+    --error: #ef4444;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Comic Sans MS", "Chalkboard SE", "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-grad-start) 0%, #fbcfe8 50%, var(--bg-grad-end) 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+    border: 4px solid #fff;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+    text-shadow: 1px 1px 0px #fde047;
+  }
+
+  header .subtitle {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .audio-status {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #f3e8ff;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .speed-toggle {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--teal);
+    background: #ffffff;
+    color: #0f766e;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mode-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--text-dark);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  .mode-btn:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+  }
+
+  .mode-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.35);
+  }
+
+  select.cat-select {
+    padding: 11px 16px;
+    border-radius: 16px;
+    border: 3px solid var(--primary);
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+
+  .game-panel {
+    display: none;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    border: 4px solid #fff;
+  }
+
+  .game-panel.active {
+    display: block;
+  }
+
+  /* STAR QUIZ */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: #f3e8ff;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .mascot-row {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .mascot {
+    font-size: 3.2rem;
+    display: inline-block;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .prompt-label {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hebrew-hero {
+    font-size: 3.8rem;
+    font-weight: 800;
+    direction: rtl;
+    text-align: center;
+    color: var(--text-dark);
+    margin: 14px 0;
+  }
+
+  .center-btn-row {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .arcade-btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 0 #d97706;
+    transition: all 0.1s;
+  }
+
+  .arcade-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #d97706;
+  }
+
+  .arcade-btn.purple {
+    background: var(--primary);
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+
+  .arcade-btn.teal {
+    background: var(--teal);
+    box-shadow: 0 4px 0 #0f766e;
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 580px) {
+    .quiz-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .choice-btn {
+    padding: 16px;
+    border-radius: 16px;
+    border: 3px solid var(--border);
+    background: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f3e8ff;
+    transform: scale(1.02);
+  }
+
+  .choice-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #15803d;
+  }
+
+  .choice-btn.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #b91c1c;
+  }
+
+  /* MEMORY MATCH */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .memory-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .mem-card {
+    height: 105px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    user-select: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .mem-card.revealed {
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 3px solid var(--primary);
+  }
+
+  .mem-card.hebrew-card.revealed {
+    font-size: 1.65rem;
+    direction: rtl;
+  }
+
+  .mem-card.matched {
+    background: var(--success-bg);
+    color: #15803d;
+    border: 3px solid var(--success);
+    cursor: default;
+  }
+
+  /* FLIP CARDS */
+  .flip-scene {
+    perspective: 1000px;
+    margin: 16px auto 22px auto;
+    max-width: 520px;
+  }
+
+  .flip-card {
+    width: 100%;
+    height: 270px;
+    position: relative;
+    transition: transform 0.55s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    border: 4px solid #fde047;
+    background: #fffbeb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .flip-back {
+    transform: rotateY(180deg);
+    background: #ecfeff;
+    border-color: #67e8f9;
+  }
+
+  .tap-hint {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  .flip-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* SOUND BOARD TABLE */
+  .soundboard-panel {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 4px solid #fff;
+  }
+
+  .soundboard-panel h2 {
+    text-align: center;
+    font-size: 1.65rem;
+    color: var(--primary-dark);
+    margin-bottom: 18px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 13px 14px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  th {
+    background: #f3e8ff;
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+
+  td.he-col {
+    font-size: 1.6rem;
+    font-weight: 800;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .listen-pill {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: none;
+    background: #fef08a;
+    color: #854d0e;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .listen-pill:hover {
+    background: #fde047;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🎈 Page 32 Words 🎈</h1>
+    <div class="subtitle">Morah Orna Hebrew Class • Play, Listen &amp; Win Stars!</div>
+    <div class="audio-bar">
+      <div class="audio-status" id="audioStatus">🇮🇱 Native Hebrew Audio Ready</div>
+      <button class="speed-toggle" id="speedBtn" onclick="toggleSpeed()">Speed: Normal</button>
+    </div>
+  </header>
+
+  <div class="top-controls">
+    <div class="mode-tabs">
+      <button class="mode-btn active" id="btn-quiz" onclick="setTab('quiz')">🎯 Star Quiz</button>
+      <button class="mode-btn" id="btn-memory" onclick="setTab('memory')">🧩 Memory Match</button>
+      <button class="mode-btn" id="btn-flip" onclick="setTab('flip')">🃏 Flip Cards</button>
+    </div>
+
+    <select id="catFilter" class="cat-select" onchange="applyCategory()">
+      <option value="ALL">All Categories (75 Words)</option>
+      <option value="Nouns (שמות עצם)">Nouns (שמות עצם)</option>
+      <option value="Plural Pronouns (כינויי גוף בריבוי)">Plural Pronouns (כינויי גוף בריבוי)</option>
+      <option value="Feminine Numbers (מספרים בנקבה)">Feminine Numbers (מספרים בנקבה)</option>
+      <option value="Prepositions (מילות יחס)">Prepositions (מילות יחס)</option>
+      <option value="Miscellaneous (שונות)">Miscellaneous (שונות)</option>
+    </select>
+  </div>
+
+  <!-- 1. STAR QUIZ -->
+  <div id="tab-quiz" class="game-panel active">
+    <div class="stats-bar">
+      <span id="roundLabel">Round 1 / 10</span>
+      <span id="streakLabel">🔥 Streak: 0</span>
+      <span id="starsLabel">⭐ Stars: 0</span>
+    </div>
+
+    <div class="mascot-row">
+      <div class="mascot">🦁</div>
+      <div class="prompt-label">Pick the matching English meaning!</div>
+    </div>
+
+    <div class="hebrew-hero" id="quizWordHe">אוֹטוֹבּוּס</div>
+
+    <div class="center-btn-row">
+      <button class="arcade-btn teal" onclick="speakQuiz()">🔊 Hear Hebrew Word</button>
+    </div>
+
+    <div class="quiz-grid" id="quizChoices"></div>
+
+    <div class="center-btn-row">
+      <button class="arcade-btn purple" id="nextRoundBtn" onclick="nextRound()" style="display:none;">Next Word 🚀</button>
+    </div>
+  </div>
+
+  <!-- 2. MEMORY MATCH -->
+  <div id="tab-memory" class="game-panel">
+    <div class="stats-bar">
+      <span id="memMatched">Matched: 0 / 6</span>
+      <span id="memMoves">Moves: 0</span>
+      <button class="arcade-btn teal" style="padding:7px 14px; font-size:0.9rem;" onclick="initMemory()">🔄 New Board</button>
+    </div>
+
+    <div class="mascot-row">
+      <div class="mascot">🦉</div>
+      <div class="prompt-label">Flip two cards to match Hebrew &amp; English!</div>
+    </div>
+
+    <div class="memory-grid" id="memoryBoard"></div>
+  </div>
+
+  <!-- 3. FLIP CARDS -->
+  <div id="tab-flip" class="game-panel">
+    <div class="stats-bar">
+      <span id="flipCounter">1 / 75</span>
+      <span id="flipCatBadge">Nouns (שמות עצם)</span>
+    </div>
+
+    <div class="flip-scene">
+      <div class="flip-card" id="flipCardEl" onclick="toggleFlip()">
+        <div class="flip-face">
+          <div class="hebrew-hero" id="flipFrontHe" style="margin:0;">אוֹטוֹבּוּס</div>
+          <div class="tap-hint">👆 Tap card to flip!</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div style="font-size:1.45rem; font-weight:800; color:var(--primary); margin-bottom:8px;" id="flipBackTr">O-to-bus</div>
+          <div style="font-size:1.8rem; font-weight:800; color:var(--text-dark);" id="flipBackEn">Bus</div>
+          <div class="tap-hint">👆 Tap to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-nav">
+      <button class="arcade-btn" onclick="prevFlip()">⬅ Back</button>
+      <button class="arcade-btn teal" onclick="speakFlip()">🔊 Listen</button>
+      <button class="arcade-btn" onclick="shuffleFlip()">🔀 Shuffle</button>
+      <button class="arcade-btn purple" onclick="nextFlip()">Next ➡</button>
+    </div>
+  </div>
+
+  <!-- SOUND BOARD -->
+  <div class="soundboard-panel">
+    <h2 id="boardHeading">🌟 Word Sound Board (All 75) 🌟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>English</th>
+            <th>Pronunciation</th>
+            <th>Listen</th>
+            <th style="text-align:right;">Hebrew</th>
+          </tr>
+        </thead>
+        <tbody id="soundBoardBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden audio player & iframe for cross-origin web TTS compatibility -->
+<audio id="ttsPlayer" preload="none" playsinline></audio>
+<iframe id="ttsFrame" style="display:none;width:0;height:0;border:0;" title="tts"></iframe>
+
+<script>
+  const ALL_WORDS = [{"he": "אוֹטוֹבּוּס", "tts": "אוטובוס", "tr": "O-to-bus", "en": "Bus", "cat": "Nouns (שמות עצם)"}, {"he": "אוֹמָן", "tts": "אומן", "tr": "O-man", "en": "Artist", "cat": "Nouns (שמות עצם)"}, {"he": "אוּנִיבֶרְסִיטָה", "tts": "אוניברסיטה", "tr": "U-ni-ver-si-ta", "en": "University", "cat": "Nouns (שמות עצם)"}, {"he": "אִישׁ", "tts": "איש", "tr": "Ish", "en": "Man / Person", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית כְּנֶסֶת", "tts": "בית כנסת", "tr": "Beit kne-set", "en": "Synagogue", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית קָפֶה", "tts": "בית קפה", "tr": "Beit ka-fe", "en": "Cafe / Coffee shop", "cat": "Nouns (שמות עצם)"}, {"he": "גִּינָה", "tts": "גינה", "tr": "Gi-na", "en": "Garden / Park", "cat": "Nouns (שמות עצם)"}, {"he": "הֵא הַיִּידוּעַ", "tts": "הא הידיעה", "tr": "Hei ha-yi-du-a", "en": "Definite article (Ha-)", "cat": "Nouns (שמות עצם)"}, {"he": "חָבֵר", "tts": "חבר", "tr": "Cha-ver", "en": "Friend (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "חַיִּים", "tts": "חיים", "tr": "Cha-yim", "en": "Life", "cat": "Nouns (שמות עצם)"}, {"he": "יוֹם", "tts": "יום", "tr": "Yom", "en": "Day", "cat": "Nouns (שמות עצם)"}, {"he": "יֶלֶד", "tts": "ילד", "tr": "Ye-led", "en": "Boy / Child", "cat": "Nouns (שמות עצם)"}, {"he": "כִּיתָה", "tts": "כיתה", "tr": "Ki-ta", "en": "Classroom / Class", "cat": "Nouns (שמות עצם)"}, {"he": "כְּפָר", "tts": "כפר", "tr": "Kfar", "en": "Village", "cat": "Nouns (שמות עצם)"}, {"he": "מַדָּע", "tts": "מדע", "tr": "Ma-da", "en": "Science", "cat": "Nouns (שמות עצם)"}, {"he": "מוֹדָעָה", "tts": "מודעה", "tr": "Mo-da-a", "en": "Notice / Ad / Announcement", "cat": "Nouns (שמות עצם)"}, {"he": "מוּזֵאוֹן", "tts": "מוזיאון", "tr": "Mu-ze-on", "en": "Museum", "cat": "Nouns (שמות עצם)"}, {"he": "מִילַת יַחַס", "tts": "מילת יחס", "tr": "Mi-lat ya-chas", "en": "Preposition", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְעָדָה", "tts": "מסעדה", "tr": "Mis-a-da", "en": "Restaurant", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְפָּר", "tts": "מספר", "tr": "Mis-par", "en": "Number", "cat": "Nouns (שמות עצם)"}, {"he": "מָקוֹם", "tts": "מקום", "tr": "Ma-kom", "en": "Place", "cat": "Nouns (שמות עצם)"}, {"he": "מֶרְכָּז", "tts": "מרכז", "tr": "Mer-kaz", "en": "Center", "cat": "Nouns (שמות עצם)"}, {"he": "נוֹף", "tts": "נוף", "tr": "Nof", "en": "View / Scenery", "cat": "Nouns (שמות עצם)"}, {"he": "סִיּוֹמֶת", "tts": "סיומת", "tr": "Si-yo-met", "en": "Suffix / Ending", "cat": "Nouns (שמות עצם)"}, {"he": "סָלָט", "tts": "סלט", "tr": "Sa-lat", "en": "Salad", "cat": "Nouns (שמות עצם)"}, {"he": "סֶרֶט", "tts": "סרט", "tr": "Se-ret", "en": "Movie / Film", "cat": "Nouns (שמות עצם)"}, {"he": "עֲבוֹדָה", "tts": "עבודה", "tr": "A-vo-da", "en": "Work / Job", "cat": "Nouns (שמות עצם)"}, {"he": "עֶרֶב", "tts": "ערב", "tr": "E-rev", "en": "Evening", "cat": "Nouns (שמות עצם)"}, {"he": "קוֹנְצֶרְט", "tts": "קונצרט", "tr": "Kon-tsert", "en": "Concert", "cat": "Nouns (שמות עצם)"}, {"he": "רַבּוֹת", "tts": "רבות", "tr": "Ra-bot", "en": "Plural (f.)", "cat": "Nouns (שמות עצם)"}, {"he": "רַבִּים", "tts": "רבים", "tr": "Ra-bim", "en": "Plural (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "רְחוֹב", "tts": "רחוב", "tr": "Re-chov", "en": "Street", "cat": "Nouns (שמות עצם)"}, {"he": "רַעַשׁ", "tts": "רעש", "tr": "Ra-ash", "en": "Noise", "cat": "Nouns (שמות עצם)"}, {"he": "שָׂדֶה", "tts": "שדה", "tr": "Sa-de", "en": "Field", "cat": "Nouns (שמות עצם)"}, {"he": "שָׁעָה", "tts": "שעה", "tr": "Sha-a", "en": "Hour / Time", "cat": "Nouns (שמות עצם)"}, {"he": "שֶׁקֶט", "tts": "שקט", "tr": "She-ket", "en": "Quiet / Silence", "cat": "Nouns (שמות עצם)"}, {"he": "תָּמָר", "tts": "תמר", "tr": "Ta-mar", "en": "Date (fruit) / Tamar", "cat": "Nouns (שמות עצם)"}, {"he": "תְּפִילָה", "tts": "תפילה", "tr": "Tfi-la", "en": "Prayer", "cat": "Nouns (שמות עצם)"}, {"he": "אֲנַחְנוּ", "tts": "אנחנו", "tr": "A-nach-nu", "en": "We", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּם", "tts": "אתם", "tr": "A-tem", "en": "You (pl. m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּן", "tts": "אתן", "tr": "A-ten", "en": "You (pl. f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵם", "tts": "הם", "tr": "Hem", "en": "They (m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵן", "tts": "הן", "tr": "Hen", "en": "They (f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַחַת", "tts": "אחת", "tr": "A-chat", "en": "One (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁתַּיִם", "tts": "שתיים", "tr": "Shta-yim", "en": "Two (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שָׁלוֹשׁ", "tts": "שלוש", "tr": "Sha-losh", "en": "Three (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "אַרְבַּע", "tts": "ארבע", "tr": "Ar-ba", "en": "Four (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "חָמֵשׁ", "tts": "חמש", "tr": "Cha-mesh", "en": "Five (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֵׁשׁ", "tts": "שש", "tr": "Shesh", "en": "Six (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֶׁבַע", "tts": "שבע", "tr": "She-va", "en": "Seven (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁמוֹנֶה", "tts": "שמונה", "tr": "Shmo-ne", "en": "Eight (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "תֵּשַׁע", "tts": "תשע", "tr": "Te-sha", "en": "Nine (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "עֶשֶׂר", "tts": "עשר", "tr": "E-ser", "en": "Ten (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "מִ- / מֵ-", "tts": "מ", "tr": "Mi- / Me-", "en": "From", "cat": "Prepositions (מילות יחס)"}, {"he": "עַד", "tts": "עד", "tr": "Ad", "en": "Until / Up to", "cat": "Prepositions (מילות יחס)"}, {"he": "עַל", "tts": "על", "tr": "Al", "en": "On / About", "cat": "Prepositions (מילות יחס)"}, {"he": "עִם", "tts": "עם", "tr": "Im", "en": "With", "cat": "Prepositions (מילות יחס)"}, {"he": "אֵין", "tts": "אין", "tr": "Ein", "en": "There is no / Do not have", "cat": "Miscellaneous (שונות)"}, {"he": "בְּסֵדֶר", "tts": "בסדר", "tr": "Be-se-der", "en": "Okay / In order", "cat": "Miscellaneous (שונות)"}, {"he": "הַיּוֹם", "tts": "היום", "tr": "Ha-yom", "en": "Today", "cat": "Miscellaneous (שונות)"}, {"he": "הַכּוֹל", "tts": "הכול", "tr": "Ha-kol", "en": "Everything / All", "cat": "Miscellaneous (שונות)"}, {"he": "הַרְבֵּה", "tts": "הרבה", "tr": "Har-be", "en": "A lot / Many / Much", "cat": "Miscellaneous (שונות)"}, {"he": "יוֹפִי!", "tts": "יופי!", "tr": "Yo-fi!", "en": "Great! / Wonderful!", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ", "tts": "יש", "tr": "Yesh", "en": "There is / Have", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ!", "tts": "יש!", "tr": "Yesh!", "en": "Yes! / Awesome!", "cat": "Miscellaneous (שונות)"}, {"he": "כֵּיף!", "tts": "כיף!", "tr": "Keif!", "en": "Fun!", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל", "tts": "כל", "tr": "Kol", "en": "Every / Each / All", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל הַ-", "tts": "כל ה", "tr": "Kol ha-", "en": "All the / The whole", "cat": "Miscellaneous (שונות)"}, {"he": "מָה הַשָּׁעָה?", "tts": "מה השעה?", "tr": "Ma ha-sha-a?", "en": "What time is it?", "cat": "Miscellaneous (שונות)"}, {"he": "מָה נִשְׁמַע?", "tts": "מה נשמע?", "tr": "Ma nish-ma?", "en": "What's up? / How are things?", "cat": "Miscellaneous (שונות)"}, {"he": "מַמָּשׁ", "tts": "ממש", "tr": "Ma-mash", "en": "Really / Truly", "cat": "Miscellaneous (שונות)"}, {"he": "עוֹד", "tts": "עוד", "tr": "Od", "en": "More / Still / Another", "cat": "Miscellaneous (שונות)"}, {"he": "קְצָת", "tts": "קצת", "tr": "Ktsat", "en": "A little / Some", "cat": "Miscellaneous (שונות)"}, {"he": "רַק", "tts": "רק", "tr": "Rak", "en": "Only / Just", "cat": "Miscellaneous (שונות)"}, {"he": "שָׁם", "tts": "שם", "tr": "Sham", "en": "There", "cat": "Miscellaneous (שונות)"}];
+  let pool = [...ALL_WORDS];
+  let cachedVoices = [];
+  let slowMode = false;
+  let audioCtx = null;
+
+  function loadVoices() {
+    if ('speechSynthesis' in window) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function unlockAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+  function setStatus(msg) {
+    const el = document.getElementById('audioStatus');
+    if (el) el.textContent = msg;
+  }
+
+  function toggleSpeed() {
+    slowMode = !slowMode;
+    document.getElementById('speedBtn').textContent = slowMode ? 'Speed: Slow 🐢' : 'Speed: Normal';
+  }
+
+  function getCleanHebrew(heText) {
+    const found = ALL_WORDS.find(w => w.he === heText || w.tts === heText);
+    if (found) return found.tts;
+    return heText.replace(/[\u0591-\u05C7]/g, '').replace(/\//g, ' ').replace(/-/g, ' ').trim();
+  }
+
+  // 1. Check for real local OS Hebrew voice (works great on desktop/Android/iOS when installed)
+  function getLocalHebrewVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+    return cachedVoices.find(v =>
+      v.lang && (v.lang.toLowerCase().startsWith('he') || v.lang.toLowerCase().startsWith('iw'))
+    ) || null;
+  }
+
+  function playWithLocalHebrewVoice(cleanHe, heVoice, onFail) {
+    try {
+      window.speechSynthesis.cancel();
+      // Small delay prevents Chrome/Safari cancel() bug from swallowing the utterance
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(cleanHe);
+        u.voice = heVoice;
+        u.lang = heVoice.lang || 'he-IL';
+        u.rate = slowMode ? 0.65 : 0.9;
+        u.volume = 1.0;
+        setStatus('🇮🇱 Speaking Hebrew: ' + cleanHe);
+        u.onend = () => setStatus('🇮🇱 Native Hebrew Audio Ready');
+        u.onerror = () => onFail();
+        window.speechSynthesis.speak(u);
+      }, 40);
+    } catch (e) {
+      onFail();
+    }
+  }
+
+  // 2. Web-hosted / cross-browser Israeli Hebrew TTS endpoints (works on HTTPS web hosts where OS lacks he-IL)
+  function playWebHebrewTTS(cleanHe) {
+    const player = document.getElementById('ttsPlayer');
+    const encoded = encodeURIComponent(cleanHe);
+
+    const endpoints = [
+      'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=he&q=' + encoded,
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=he&q=' + encoded,
+      'https://dict.youdao.com/dictvoice?le=he&audio=' + encoded
+    ];
+
+    let idx = 0;
+
+    function tryEndpoint() {
+      if (idx >= endpoints.length) {
+        // Final fallback: load TTS URL inside a sandbox-free hidden iframe to bypass hotlink referer blocks
+        const frame = document.getElementById('ttsFrame');
+        frame.src = 'about:blank';
+        setTimeout(() => {
+          frame.src = endpoints[0];
+          setStatus('🇮🇱 Playing Hebrew: ' + cleanHe);
+          setTimeout(() => setStatus('🇮🇱 Native Hebrew Audio Ready'), 1800);
+        }, 30);
+        return;
+      }
+
+      const url = endpoints[idx++];
+      player.pause();
+      player.removeAttribute('crossorigin');
+      player.src = url;
+      player.playbackRate = slowMode ? 0.75 : 1.0;
+      player.volume = 1.0;
+
+      let settled = false;
+      const failTimer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          tryEndpoint();
+        }
+      }, 2500);
+
+      player.onplaying = () => {
+        settled = true;
+        clearTimeout(failTimer);
+        setStatus('🇮🇱 Playing Hebrew: ' + cleanHe);
+      };
+
+      player.onended = () => {
+        settled = true;
+        clearTimeout(failTimer);
+        setStatus('🇮🇱 Native Hebrew Audio Ready');
+      };
+
+      player.onerror = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(failTimer);
+          tryEndpoint();
+        }
+      };
+
+      const p = player.play();
+      if (p !== undefined) {
+        p.catch(() => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(failTimer);
+            tryEndpoint();
+          }
+        });
+      }
+    }
+
+    tryEndpoint();
+  }
+
+  function speakHebrew(heText) {
+    unlockAudio();
+    const cleanHe = getCleanHebrew(heText);
+    if (!cleanHe) return;
+
+    const localHeVoice = getLocalHebrewVoice();
+    // On hosted web pages (HTTPS), prefer reliable web Hebrew TTS first unless local voice is explicitly preferred,
+    // or try local first when available and seamlessly fall back to web TTS on any error.
+    const isWebHosted = window.location.protocol.startsWith('http');
+
+    if (isWebHosted) {
+      playWebHebrewTTS(cleanHe);
+    } else if (localHeVoice) {
+      playWithLocalHebrewVoice(cleanHe, localHeVoice, () => playWebHebrewTTS(cleanHe));
+    } else {
+      playWebHebrewTTS(cleanHe);
+    }
+  }
+
+  // Arcade chime sound effects
+  function playChime(type) {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'win') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        osc.frequency.setValueAtTime(783.99, now + 0.18);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.setValueAtTime(180, now + 0.12);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+    } catch (e) {}
+  }
+
+  function shuffleArr(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function setTab(tabName) {
+    ['quiz', 'memory', 'flip'].forEach(t => {
+      document.getElementById('btn-' + t).classList.toggle('active', t === tabName);
+      document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+    });
+  }
+
+  function applyCategory() {
+    const val = document.getElementById('catFilter').value;
+    pool = (val === 'ALL') ? [...ALL_WORDS] : ALL_WORDS.filter(w => w.cat === val);
+    flipIdx = 0;
+    startQuiz();
+    initMemory();
+    renderFlip();
+    renderSoundBoard();
+  }
+
+  /* --- STAR QUIZ --- */
+  let quizList = [];
+  let roundIdx = 0;
+  let streak = 0;
+  let stars = 0;
+  let roundLocked = false;
+
+  function startQuiz() {
+    quizList = shuffleArr(pool).slice(0, Math.min(10, pool.length));
+    roundIdx = 0;
+    streak = 0;
+    stars = 0;
+    renderRound();
+  }
+
+  function renderRound() {
+    roundLocked = false;
+    document.getElementById('nextRoundBtn').style.display = 'none';
+    const current = quizList[roundIdx];
+    document.getElementById('roundLabel').textContent = `Round ${roundIdx + 1} / ${quizList.length}`;
+    document.getElementById('streakLabel').textContent = `🔥 Streak: ${streak}`;
+    document.getElementById('starsLabel').textContent = `⭐ Stars: ${stars}`;
+    document.getElementById('quizWordHe').textContent = current.he;
+
+    const others = shuffleArr(ALL_WORDS.filter(w => w.en !== current.en)).slice(0, 3);
+    const options = shuffleArr([current, ...others]);
+
+    const grid = document.getElementById('quizChoices');
+    grid.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.textContent = opt.en;
+      btn.onclick = () => selectChoice(btn, opt.en === current.en, current.en);
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectChoice(btn, isRight, correctEn) {
+    if (roundLocked) return;
+    roundLocked = true;
+    document.querySelectorAll('.choice-btn').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === correctEn) b.classList.add('correct');
+    });
+    if (isRight) {
+      streak++;
+      stars += 10;
+      btn.classList.add('correct');
+      playChime('win');
+      speakHebrew(quizList[roundIdx].tts);
+    } else {
+      streak = 0;
+      btn.classList.add('wrong');
+      playChime('lose');
+    }
+    document.getElementById('streakLabel').textContent = `🔥 Streak: ${streak}`;
+    document.getElementById('starsLabel').textContent = `⭐ Stars: ${stars}`;
+    const nextBtn = document.getElementById('nextRoundBtn');
+    nextBtn.textContent = (roundIdx < quizList.length - 1) ? 'Next Word 🚀' : 'Play Again 🎉';
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function nextRound() {
+    if (roundIdx < quizList.length - 1) {
+      roundIdx++;
+      renderRound();
+    } else {
+      startQuiz();
+    }
+  }
+
+  function speakQuiz() {
+    speakHebrew(quizList[roundIdx].tts);
+  }
+
+  /* --- MEMORY MATCH --- */
+  let memCards = [];
+  let flippedIndices = [];
+  let matchedPairs = 0;
+  let moves = 0;
+  let memLock = false;
+
+  function initMemory() {
+    const selected = shuffleArr(pool).slice(0, Math.min(6, pool.length));
+    const deck = [];
+    selected.forEach((item, idx) => {
+      deck.push({ pairId: idx, type: 'he', text: item.he, heAudio: item.tts });
+      deck.push({ pairId: idx, type: 'en', text: item.en, heAudio: item.tts });
+    });
+    memCards = shuffleArr(deck);
+    flippedIndices = [];
+    matchedPairs = 0;
+    moves = 0;
+    memLock = false;
+    updateMemStats();
+    renderMemoryBoard();
+  }
+
+  function updateMemStats() {
+    const totalPairs = memCards.length / 2;
+    document.getElementById('memMatched').textContent = `Matched: ${matchedPairs} / ${totalPairs}`;
+    document.getElementById('memMoves').textContent = `Moves: ${moves}`;
+  }
+
+  function renderMemoryBoard() {
+    const board = document.getElementById('memoryBoard');
+    board.innerHTML = '';
+    memCards.forEach((card, i) => {
+      const div = document.createElement('div');
+      div.className = 'mem-card' + (card.type === 'he' ? ' hebrew-card' : '');
+      div.id = 'mem-' + i;
+      div.textContent = '⭐';
+      div.onclick = () => flipMemCard(i);
+      board.appendChild(div);
+    });
+  }
+
+  function flipMemCard(idx) {
+    if (memLock) return;
+    const el = document.getElementById('mem-' + idx);
+    if (el.classList.contains('revealed') || el.classList.contains('matched')) return;
+
+    el.classList.add('revealed');
+    el.textContent = memCards[idx].text;
+    if (memCards[idx].type === 'he') speakHebrew(memCards[idx].heAudio);
+
+    flippedIndices.push(idx);
+    if (flippedIndices.length === 2) {
+      moves++;
+      updateMemStats();
+      const [a, b] = flippedIndices;
+      if (memCards[a].pairId === memCards[b].pairId) {
+        document.getElementById('mem-' + a).classList.add('matched');
+        document.getElementById('mem-' + b).classList.add('matched');
+        matchedPairs++;
+        flippedIndices = [];
+        playChime('win');
+        updateMemStats();
+      } else {
+        memLock = true;
+        setTimeout(() => {
+          [a, b].forEach(k => {
+            const cEl = document.getElementById('mem-' + k);
+            cEl.classList.remove('revealed');
+            cEl.textContent = '⭐';
+          });
+          flippedIndices = [];
+          memLock = false;
+        }, 850);
+      }
+    }
+  }
+
+  /* --- FLIP CARDS --- */
+  let flipIdx = 0;
+
+  function renderFlip() {
+    const item = pool[flipIdx];
+    document.getElementById('flipCardEl').classList.remove('is-flipped');
+    document.getElementById('flipCounter').textContent = `${flipIdx + 1} / ${pool.length}`;
+    document.getElementById('flipCatBadge').textContent = item.cat;
+    document.getElementById('flipFrontHe').textContent = item.he;
+    document.getElementById('flipBackTr').textContent = item.tr;
+    document.getElementById('flipBackEn').textContent = item.en;
+  }
+
+  function toggleFlip() {
+    document.getElementById('flipCardEl').classList.toggle('is-flipped');
+  }
+
+  function nextFlip() {
+    flipIdx = (flipIdx + 1) % pool.length;
+    renderFlip();
+  }
+
+  function prevFlip() {
+    flipIdx = (flipIdx - 1 + pool.length) % pool.length;
+    renderFlip();
+  }
+
+  function shuffleFlip() {
+    pool = shuffleArr(pool);
+    flipIdx = 0;
+    renderFlip();
+  }
+
+  function speakFlip() {
+    speakHebrew(pool[flipIdx].tts);
+  }
+
+  /* --- SOUND BOARD --- */
+  function renderSoundBoard() {
+    document.getElementById('boardHeading').textContent = `🌟 Word Sound Board (${pool.length} Words) 🌟`;
+    const tbody = document.getElementById('soundBoardBody');
+    tbody.innerHTML = '';
+    pool.forEach(item => {
+      const tr = document.createElement('tr');
+      const btn = document.createElement('button');
+      btn.className = 'listen-pill';
+      btn.textContent = '🔊 Listen';
+      btn.onclick = () => speakHebrew(item.tts);
+
+      const tdEn = document.createElement('td');
+      tdEn.innerHTML = `<strong>${item.en}</strong>`;
+      const tdTr = document.createElement('td');
+      tdTr.textContent = item.tr;
+      const tdBtn = document.createElement('td');
+      tdBtn.appendChild(btn);
+      const tdHe = document.createElement('td');
+      tdHe.className = 'he-col';
+      tdHe.textContent = item.he;
+
+      tr.appendChild(tdEn);
+      tr.appendChild(tdTr);
+      tr.appendChild(tdBtn);
+      tr.appendChild(tdHe);
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Boot
+  startQuiz();
+  initMemory();
+  renderFlip();
+  renderSoundBoard();
+</script>
+
+</body>
+</html>
