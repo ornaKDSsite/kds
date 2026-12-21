@@ -65,15 +65,34 @@
     color: var(--secondary);
   }
 
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
   .audio-status {
     display: inline-block;
-    margin-top: 8px;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
     background: #f3e8ff;
     color: var(--primary-dark);
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 700;
+  }
+
+  .speed-toggle {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--teal);
+    background: #ffffff;
+    color: #0f766e;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
   }
 
   .top-controls {
@@ -434,7 +453,10 @@
   <header>
     <h1>🎈 Page 53 Words 🎈</h1>
     <div class="subtitle">Morah Orna Hebrew Class • Play, Listen &amp; Win Stars!</div>
-    <div class="audio-status" id="audioStatus">🔊 Audio Ready</div>
+    <div class="audio-bar">
+      <div class="audio-status" id="audioStatus">🇮🇱 Native Hebrew Audio Ready</div>
+      <button class="speed-toggle" id="speedBtn" onclick="toggleSpeed()">Speed: Normal</button>
+    </div>
   </header>
 
   <div class="top-controls">
@@ -470,7 +492,7 @@
     <div class="hebrew-hero" id="quizWordHe">אוֹטוֹבּוּס</div>
 
     <div class="center-btn-row">
-      <button class="arcade-btn teal" onclick="speakQuiz()">🔊 Hear Word</button>
+      <button class="arcade-btn teal" onclick="speakQuiz()">🔊 Hear Hebrew Word</button>
     </div>
 
     <div class="quiz-grid" id="quizChoices"></div>
@@ -545,10 +567,11 @@
 </div>
 
 <script>
-  const ALL_WORDS = [{"he": "אוֹטוֹבּוּס", "tr": "O-to-bus", "en": "Bus", "cat": "Nouns (שמות עצם)"}, {"he": "אוֹמָן", "tr": "O-man", "en": "Artist", "cat": "Nouns (שמות עצם)"}, {"he": "אוּנִיבֶרְסִיטָה", "tr": "U-ni-ver-si-ta", "en": "University", "cat": "Nouns (שמות עצם)"}, {"he": "אִישׁ", "tr": "Ish", "en": "Man / Person", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית כְּנֶסֶת", "tr": "Beit kne-set", "en": "Synagogue", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית קָפֶה", "tr": "Beit ka-fe", "en": "Cafe / Coffee shop", "cat": "Nouns (שמות עצם)"}, {"he": "גִּינָה", "tr": "Gi-na", "en": "Garden / Park", "cat": "Nouns (שמות עצם)"}, {"he": "הֵא הַיִּידוּעַ", "tr": "Hei ha-yi-du-a", "en": "Definite article (Ha-)", "cat": "Nouns (שמות עצם)"}, {"he": "חָבֵר", "tr": "Cha-ver", "en": "Friend (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "חַיִּים", "tr": "Cha-yim", "en": "Life", "cat": "Nouns (שמות עצם)"}, {"he": "יוֹם", "tr": "Yom", "en": "Day", "cat": "Nouns (שמות עצם)"}, {"he": "יֶלֶד", "tr": "Ye-led", "en": "Boy / Child", "cat": "Nouns (שמות עצם)"}, {"he": "כִּיתָה", "tr": "Ki-ta", "en": "Classroom / Class", "cat": "Nouns (שמות עצם)"}, {"he": "כְּפָר", "tr": "Kfar", "en": "Village", "cat": "Nouns (שמות עצם)"}, {"he": "מַדָּע", "tr": "Ma-da", "en": "Science", "cat": "Nouns (שמות עצם)"}, {"he": "מוֹדָעָה", "tr": "Mo-da-a", "en": "Notice / Ad / Announcement", "cat": "Nouns (שמות עצם)"}, {"he": "מוּזֵאוֹן", "tr": "Mu-ze-on", "en": "Museum", "cat": "Nouns (שמות עצם)"}, {"he": "מִילַת יַחַס", "tr": "Mi-lat ya-chas", "en": "Preposition", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְעָדָה", "tr": "Mis-a-da", "en": "Restaurant", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְפָּר", "tr": "Mis-par", "en": "Number", "cat": "Nouns (שמות עצם)"}, {"he": "מָקוֹם", "tr": "Ma-kom", "en": "Place", "cat": "Nouns (שמות עצם)"}, {"he": "מֶרְכָּז", "tr": "Mer-kaz", "en": "Center", "cat": "Nouns (שמות עצם)"}, {"he": "נוֹף", "tr": "Nof", "en": "View / Scenery", "cat": "Nouns (שמות עצם)"}, {"he": "סִיּוֹמֶת", "tr": "Si-yo-met", "en": "Suffix / Ending", "cat": "Nouns (שמות עצם)"}, {"he": "סָלָט", "tr": "Sa-lat", "en": "Salad", "cat": "Nouns (שמות עצם)"}, {"he": "סֶרֶט", "tr": "Se-ret", "en": "Movie / Film", "cat": "Nouns (שמות עצם)"}, {"he": "עֲבוֹדָה", "tr": "A-vo-da", "en": "Work / Job", "cat": "Nouns (שמות עצם)"}, {"he": "עֶרֶב", "tr": "E-rev", "en": "Evening", "cat": "Nouns (שמות עצם)"}, {"he": "קוֹנְצֶרְט", "tr": "Kon-tsert", "en": "Concert", "cat": "Nouns (שמות עצם)"}, {"he": "רַבּוֹת", "tr": "Ra-bot", "en": "Plural (f.)", "cat": "Nouns (שמות עצם)"}, {"he": "רַבִּים", "tr": "Ra-bim", "en": "Plural (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "רְחוֹב", "tr": "Re-chov", "en": "Street", "cat": "Nouns (שמות עצם)"}, {"he": "רַעַשׁ", "tr": "Ra-ash", "en": "Noise", "cat": "Nouns (שמות עצם)"}, {"he": "שָׂדֶה", "tr": "Sa-de", "en": "Field", "cat": "Nouns (שמות עצם)"}, {"he": "שָׁעָה", "tr": "Sha-a", "en": "Hour / Time", "cat": "Nouns (שמות עצם)"}, {"he": "שֶׁקֶט", "tr": "She-ket", "en": "Quiet / Silence", "cat": "Nouns (שמות עצם)"}, {"he": "תָּמָר", "tr": "Ta-mar", "en": "Date (fruit) / Tamar", "cat": "Nouns (שמות עצם)"}, {"he": "תְּפִילָה", "tr": "Tfi-la", "en": "Prayer", "cat": "Nouns (שמות עצם)"}, {"he": "אֲנַחְנוּ", "tr": "A-nach-nu", "en": "We", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּם", "tr": "A-tem", "en": "You (pl. m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּן", "tr": "A-ten", "en": "You (pl. f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵם", "tr": "Hem", "en": "They (m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵן", "tr": "Hen", "en": "They (f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַחַת", "tr": "A-chat", "en": "One (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁתַּיִם", "tr": "Shta-yim", "en": "Two (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שָׁלוֹשׁ", "tr": "Sha-losh", "en": "Three (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "אַרְבַּע", "tr": "Ar-ba", "en": "Four (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "חָמֵשׁ", "tr": "Cha-mesh", "en": "Five (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֵׁשׁ", "tr": "Shesh", "en": "Six (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֶׁבַע", "tr": "She-va", "en": "Seven (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁמוֹנֶה", "tr": "Shmo-ne", "en": "Eight (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "תֵּשַׁע", "tr": "Te-sha", "en": "Nine (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "עֶשֶׂר", "tr": "E-ser", "en": "Ten (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "מִ- / מֵ-", "tr": "Mi- / Me-", "en": "From", "cat": "Prepositions (מילות יחס)"}, {"he": "עַד", "tr": "Ad", "en": "Until / Up to", "cat": "Prepositions (מילות יחס)"}, {"he": "עַל", "tr": "Al", "en": "On / About", "cat": "Prepositions (מילות יחס)"}, {"he": "עִם", "tr": "Im", "en": "With", "cat": "Prepositions (מילות יחס)"}, {"he": "אֵין", "tr": "Ein", "en": "There is no / Do not have", "cat": "Miscellaneous (שונות)"}, {"he": "בְּסֵדֶר", "tr": "Be-se-der", "en": "Okay / In order", "cat": "Miscellaneous (שונות)"}, {"he": "הַיּוֹם", "tr": "Ha-yom", "en": "Today", "cat": "Miscellaneous (שונות)"}, {"he": "הַכּוֹל", "tr": "Ha-kol", "en": "Everything / All", "cat": "Miscellaneous (שונות)"}, {"he": "הַרְבֵּה", "tr": "Har-be", "en": "A lot / Many / Much", "cat": "Miscellaneous (שונות)"}, {"he": "יוֹפִי!", "tr": "Yo-fi!", "en": "Great! / Wonderful!", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ", "tr": "Yesh", "en": "There is / Have", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ!", "tr": "Yesh!", "en": "Yes! / Awesome!", "cat": "Miscellaneous (שונות)"}, {"he": "כֵּיף!", "tr": "Keif!", "en": "Fun!", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל", "tr": "Kol", "en": "Every / Each / All", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל הַ-", "tr": "Kol ha-", "en": "All the / The whole", "cat": "Miscellaneous (שונות)"}, {"he": "מָה הַשָּׁעָה?", "tr": "Ma ha-sha-a?", "en": "What time is it?", "cat": "Miscellaneous (שונות)"}, {"he": "מָה נִשְׁמַע?", "tr": "Ma nish-ma?", "en": "What's up? / How are things?", "cat": "Miscellaneous (שונות)"}, {"he": "מַמָּשׁ", "tr": "Ma-mash", "en": "Really / Truly", "cat": "Miscellaneous (שונות)"}, {"he": "עוֹד", "tr": "Od", "en": "More / Still / Another", "cat": "Miscellaneous (שונות)"}, {"he": "קְצָת", "tr": "Ktsat", "en": "A little / Some", "cat": "Miscellaneous (שונות)"}, {"he": "רַק", "tr": "Rak", "en": "Only / Just", "cat": "Miscellaneous (שונות)"}, {"he": "שָׁם", "tr": "Sham", "en": "There", "cat": "Miscellaneous (שונות)"}];
+  const ALL_WORDS = [{"he": "אוֹטוֹבּוּס", "tts": "אוטובוס", "tr": "O-to-bus", "en": "Bus", "cat": "Nouns (שמות עצם)"}, {"he": "אוֹמָן", "tts": "אומן", "tr": "O-man", "en": "Artist", "cat": "Nouns (שמות עצם)"}, {"he": "אוּנִיבֶרְסִיטָה", "tts": "אוניברסיטה", "tr": "U-ni-ver-si-ta", "en": "University", "cat": "Nouns (שמות עצם)"}, {"he": "אִישׁ", "tts": "איש", "tr": "Ish", "en": "Man / Person", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית כְּנֶסֶת", "tts": "בית כנסת", "tr": "Beit kne-set", "en": "Synagogue", "cat": "Nouns (שמות עצם)"}, {"he": "בֵּית קָפֶה", "tts": "בית קפה", "tr": "Beit ka-fe", "en": "Cafe / Coffee shop", "cat": "Nouns (שמות עצם)"}, {"he": "גִּינָה", "tts": "גינה", "tr": "Gi-na", "en": "Garden / Park", "cat": "Nouns (שמות עצם)"}, {"he": "הֵא הַיִּידוּעַ", "tts": "הא הידיעה", "tr": "Hei ha-yi-du-a", "en": "Definite article (Ha-)", "cat": "Nouns (שמות עצם)"}, {"he": "חָבֵר", "tts": "חבר", "tr": "Cha-ver", "en": "Friend (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "חַיִּים", "tts": "חיים", "tr": "Cha-yim", "en": "Life", "cat": "Nouns (שמות עצם)"}, {"he": "יוֹם", "tts": "יום", "tr": "Yom", "en": "Day", "cat": "Nouns (שמות עצם)"}, {"he": "יֶלֶד", "tts": "ילד", "tr": "Ye-led", "en": "Boy / Child", "cat": "Nouns (שמות עצם)"}, {"he": "כִּיתָה", "tts": "כיתה", "tr": "Ki-ta", "en": "Classroom / Class", "cat": "Nouns (שמות עצם)"}, {"he": "כְּפָר", "tts": "כפר", "tr": "Kfar", "en": "Village", "cat": "Nouns (שמות עצם)"}, {"he": "מַדָּע", "tts": "מדע", "tr": "Ma-da", "en": "Science", "cat": "Nouns (שמות עצם)"}, {"he": "מוֹדָעָה", "tts": "מודעה", "tr": "Mo-da-a", "en": "Notice / Ad / Announcement", "cat": "Nouns (שמות עצם)"}, {"he": "מוּזֵאוֹן", "tts": "מוזיאון", "tr": "Mu-ze-on", "en": "Museum", "cat": "Nouns (שמות עצם)"}, {"he": "מִילַת יַחַס", "tts": "מילת יחס", "tr": "Mi-lat ya-chas", "en": "Preposition", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְעָדָה", "tts": "מסעדה", "tr": "Mis-a-da", "en": "Restaurant", "cat": "Nouns (שמות עצם)"}, {"he": "מִסְפָּר", "tts": "מספר", "tr": "Mis-par", "en": "Number", "cat": "Nouns (שמות עצם)"}, {"he": "מָקוֹם", "tts": "מקום", "tr": "Ma-kom", "en": "Place", "cat": "Nouns (שמות עצם)"}, {"he": "מֶרְכָּז", "tts": "מרכז", "tr": "Mer-kaz", "en": "Center", "cat": "Nouns (שמות עצם)"}, {"he": "נוֹף", "tts": "נוף", "tr": "Nof", "en": "View / Scenery", "cat": "Nouns (שמות עצם)"}, {"he": "סִיּוֹמֶת", "tts": "סיומת", "tr": "Si-yo-met", "en": "Suffix / Ending", "cat": "Nouns (שמות עצם)"}, {"he": "סָלָט", "tts": "סלט", "tr": "Sa-lat", "en": "Salad", "cat": "Nouns (שמות עצם)"}, {"he": "סֶרֶט", "tts": "סרט", "tr": "Se-ret", "en": "Movie / Film", "cat": "Nouns (שמות עצם)"}, {"he": "עֲבוֹדָה", "tts": "עבודה", "tr": "A-vo-da", "en": "Work / Job", "cat": "Nouns (שמות עצם)"}, {"he": "עֶרֶב", "tts": "ערב", "tr": "E-rev", "en": "Evening", "cat": "Nouns (שמות עצם)"}, {"he": "קוֹנְצֶרְט", "tts": "קונצרט", "tr": "Kon-tsert", "en": "Concert", "cat": "Nouns (שמות עצם)"}, {"he": "רַבּוֹת", "tts": "רבות", "tr": "Ra-bot", "en": "Plural (f.)", "cat": "Nouns (שמות עצם)"}, {"he": "רַבִּים", "tts": "רבים", "tr": "Ra-bim", "en": "Plural (m.)", "cat": "Nouns (שמות עצם)"}, {"he": "רְחוֹב", "tts": "רחוב", "tr": "Re-chov", "en": "Street", "cat": "Nouns (שמות עצם)"}, {"he": "רַעַשׁ", "tts": "רעש", "tr": "Ra-ash", "en": "Noise", "cat": "Nouns (שמות עצם)"}, {"he": "שָׂדֶה", "tts": "שדה", "tr": "Sa-de", "en": "Field", "cat": "Nouns (שמות עצם)"}, {"he": "שָׁעָה", "tts": "שעה", "tr": "Sha-a", "en": "Hour / Time", "cat": "Nouns (שמות עצם)"}, {"he": "שֶׁקֶט", "tts": "שקט", "tr": "She-ket", "en": "Quiet / Silence", "cat": "Nouns (שמות עצם)"}, {"he": "תָּמָר", "tts": "תמר", "tr": "Ta-mar", "en": "Date (fruit) / Tamar", "cat": "Nouns (שמות עצם)"}, {"he": "תְּפִילָה", "tts": "תפילה", "tr": "Tfi-la", "en": "Prayer", "cat": "Nouns (שמות עצם)"}, {"he": "אֲנַחְנוּ", "tts": "אנחנו", "tr": "A-nach-nu", "en": "We", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּם", "tts": "אתם", "tr": "A-tem", "en": "You (pl. m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַתֶּן", "tts": "אתן", "tr": "A-ten", "en": "You (pl. f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵם", "tts": "הם", "tr": "Hem", "en": "They (m.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "הֵן", "tts": "הן", "tr": "Hen", "en": "They (f.)", "cat": "Plural Pronouns (כינויי גוף בריבוי)"}, {"he": "אַחַת", "tts": "אחת", "tr": "A-chat", "en": "One (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁתַּיִם", "tts": "שתיים", "tr": "Shta-yim", "en": "Two (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שָׁלוֹשׁ", "tts": "שלוש", "tr": "Sha-losh", "en": "Three (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "אַרְבַּע", "tts": "ארבע", "tr": "Ar-ba", "en": "Four (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "חָמֵשׁ", "tts": "חמש", "tr": "Cha-mesh", "en": "Five (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֵׁשׁ", "tts": "שש", "tr": "Shesh", "en": "Six (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שֶׁבַע", "tts": "שבע", "tr": "She-va", "en": "Seven (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "שְׁמוֹנֶה", "tts": "שמונה", "tr": "Shmo-ne", "en": "Eight (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "תֵּשַׁע", "tts": "תשע", "tr": "Te-sha", "en": "Nine (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "עֶשֶׂר", "tts": "עשר", "tr": "E-ser", "en": "Ten (f.)", "cat": "Feminine Numbers (מספרים בנקבה)"}, {"he": "מִ- / מֵ-", "tts": "מ", "tr": "Mi- / Me-", "en": "From", "cat": "Prepositions (מילות יחס)"}, {"he": "עַד", "tts": "עד", "tr": "Ad", "en": "Until / Up to", "cat": "Prepositions (מילות יחס)"}, {"he": "עַל", "tts": "על", "tr": "Al", "en": "On / About", "cat": "Prepositions (מילות יחס)"}, {"he": "עִם", "tts": "עם", "tr": "Im", "en": "With", "cat": "Prepositions (מילות יחס)"}, {"he": "אֵין", "tts": "אין", "tr": "Ein", "en": "There is no / Do not have", "cat": "Miscellaneous (שונות)"}, {"he": "בְּסֵדֶר", "tts": "בסדר", "tr": "Be-se-der", "en": "Okay / In order", "cat": "Miscellaneous (שונות)"}, {"he": "הַיּוֹם", "tts": "היום", "tr": "Ha-yom", "en": "Today", "cat": "Miscellaneous (שונות)"}, {"he": "הַכּוֹל", "tts": "הכול", "tr": "Ha-kol", "en": "Everything / All", "cat": "Miscellaneous (שונות)"}, {"he": "הַרְבֵּה", "tts": "הרבה", "tr": "Har-be", "en": "A lot / Many / Much", "cat": "Miscellaneous (שונות)"}, {"he": "יוֹפִי!", "tts": "יופי!", "tr": "Yo-fi!", "en": "Great! / Wonderful!", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ", "tts": "יש", "tr": "Yesh", "en": "There is / Have", "cat": "Miscellaneous (שונות)"}, {"he": "יֵשׁ!", "tts": "יש!", "tr": "Yesh!", "en": "Yes! / Awesome!", "cat": "Miscellaneous (שונות)"}, {"he": "כֵּיף!", "tts": "כיף!", "tr": "Keif!", "en": "Fun!", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל", "tts": "כל", "tr": "Kol", "en": "Every / Each / All", "cat": "Miscellaneous (שונות)"}, {"he": "כָּל הַ-", "tts": "כל ה", "tr": "Kol ha-", "en": "All the / The whole", "cat": "Miscellaneous (שונות)"}, {"he": "מָה הַשָּׁעָה?", "tts": "מה השעה?", "tr": "Ma ha-sha-a?", "en": "What time is it?", "cat": "Miscellaneous (שונות)"}, {"he": "מָה נִשְׁמַע?", "tts": "מה נשמע?", "tr": "Ma nish-ma?", "en": "What's up? / How are things?", "cat": "Miscellaneous (שונות)"}, {"he": "מַמָּשׁ", "tts": "ממש", "tr": "Ma-mash", "en": "Really / Truly", "cat": "Miscellaneous (שונות)"}, {"he": "עוֹד", "tts": "עוד", "tr": "Od", "en": "More / Still / Another", "cat": "Miscellaneous (שונות)"}, {"he": "קְצָת", "tts": "קצת", "tr": "Ktsat", "en": "A little / Some", "cat": "Miscellaneous (שונות)"}, {"he": "רַק", "tts": "רק", "tr": "Rak", "en": "Only / Just", "cat": "Miscellaneous (שונות)"}, {"he": "שָׁם", "tts": "שם", "tr": "Sham", "en": "There", "cat": "Miscellaneous (שונות)"}];
   let pool = [...ALL_WORDS];
   let cachedVoices = [];
-  let currentAudioEl = null;
+  let currentAudio = null;
+  let slowMode = false;
 
   function loadVoices() {
     if ('speechSynthesis' in window) {
@@ -561,85 +584,97 @@
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }
 
-  // Strip Hebrew cantillation & nikkud if a TTS engine chokes on vowel points
-  function stripNikkud(str) {
-    return str.replace(/[\u0591-\u05C7]/g, '').replace(/\//g, ' ').replace(/-/g, ' ').trim();
-  }
-
   function setStatus(msg) {
     const el = document.getElementById('audioStatus');
     if (el) el.textContent = msg;
   }
 
-  function playGoogleTTSFallback(cleanHe) {
-    try {
-      if (currentAudioEl) {
-        currentAudioEl.pause();
-        currentAudioEl = null;
-      }
-      const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=he&q=' + encodeURIComponent(cleanHe);
-      const audio = new Audio(url);
-      currentAudioEl = audio;
-      setStatus('🔊 Playing Hebrew audio...');
-      audio.onended = () => setStatus('🔊 Audio Ready');
-      audio.onerror = () => {
-        // Last-resort phonetic fallback via local English voice
-        speakPhoneticFallback(cleanHe);
-      };
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => speakPhoneticFallback(cleanHe));
-      }
-    } catch (e) {
-      speakPhoneticFallback(cleanHe);
-    }
+  function toggleSpeed() {
+    slowMode = !slowMode;
+    document.getElementById('speedBtn').textContent = slowMode ? 'Speed: Slow 🐢' : 'Speed: Normal';
   }
 
-  function speakPhoneticFallback(cleanHe) {
-    const match = ALL_WORDS.find(w => stripNikkud(w.he) === cleanHe || w.he === cleanHe);
-    const phonetic = match ? match.tr.replace(/-/g, ' ') : cleanHe;
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(phonetic);
-      u.rate = 0.85;
-      u.onend = () => setStatus('🔊 Audio Ready');
-      window.speechSynthesis.speak(u);
-      setStatus('🔊 Playing pronunciation: ' + phonetic);
-    }
+  function getCleanHebrew(heText) {
+    const found = ALL_WORDS.find(w => w.he === heText || w.tts === heText);
+    if (found) return found.tts;
+    return heText.replace(/[\u0591-\u05C7]/g, '').replace(/\//g, ' ').replace(/-/g, ' ').trim();
   }
 
+  function speakWithBrowserHebrewVoice(cleanHe, onFail) {
+    if (!('speechSynthesis' in window)) {
+      onFail();
+      return;
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+    const heVoice = cachedVoices.find(v =>
+      v.lang && (v.lang.toLowerCase().startsWith('he') || v.lang.toLowerCase().startsWith('iw'))
+    );
+    if (!heVoice) {
+      onFail();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanHe);
+    u.voice = heVoice;
+    u.lang = heVoice.lang;
+    u.rate = slowMode ? 0.65 : 0.9;
+    setStatus('🇮🇱 Speaking Hebrew: ' + cleanHe);
+    u.onend = () => setStatus('🇮🇱 Native Hebrew Audio Ready');
+    u.onerror = () => onFail();
+    window.speechSynthesis.speak(u);
+  }
+
+  // Primary real Israeli Hebrew voice stream (never falls back to an English voice)
   function speakHebrew(heText) {
-    const cleanHe = stripNikkud(heText);
+    const cleanHe = getCleanHebrew(heText);
     if (!cleanHe) return;
 
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
     if ('speechSynthesis' in window) {
-      if (cachedVoices.length === 0) {
-        cachedVoices = window.speechSynthesis.getVoices();
-      }
-      const heVoice = cachedVoices.find(v =>
-        v.lang && (v.lang.toLowerCase().startsWith('he') || v.lang.toLowerCase().startsWith('iw'))
-      );
+      window.speechSynthesis.cancel();
+    }
 
-      // If browser has a real Hebrew voice installed, use it directly
-      if (heVoice) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(cleanHe);
-        u.voice = heVoice;
-        u.lang = heVoice.lang;
-        u.rate = 0.85;
-        setStatus('🔊 Speaking: ' + cleanHe);
-        u.onend = () => setStatus('🔊 Audio Ready');
-        u.onerror = () => playGoogleTTSFallback(cleanHe);
-        window.speechSynthesis.speak(u);
+    // Try real Israeli Hebrew neural/standard TTS stream first
+    const encoded = encodeURIComponent(cleanHe);
+    const urls = [
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=he&q=' + encoded,
+      'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=he&q=' + encoded
+    ];
+
+    let attempt = 0;
+    function tryNextUrl() {
+      if (attempt >= urls.length) {
+        // Fall back strictly to a local OS Hebrew (he-IL) voice if network is blocked
+        speakWithBrowserHebrewVoice(cleanHe, () => {
+          setStatus('⚠️ Connect to internet or enable Hebrew (he-IL) voice');
+        });
         return;
+      }
+      const audio = new Audio();
+      audio.referrerPolicy = 'no-referrer';
+      audio.src = urls[attempt++];
+      audio.playbackRate = slowMode ? 0.75 : 1.0;
+      currentAudio = audio;
+      setStatus('🇮🇱 Playing Hebrew: ' + cleanHe);
+
+      audio.onended = () => setStatus('🇮🇱 Native Hebrew Audio Ready');
+      audio.onerror = () => tryNextUrl();
+
+      const p = audio.play();
+      if (p !== undefined) {
+        p.catch(() => tryNextUrl());
       }
     }
 
-    // Otherwise use online Hebrew TTS audio with automatic phonetic fallback
-    playGoogleTTSFallback(cleanHe);
+    tryNextUrl();
   }
 
-  // Sound effects using Web Audio API (chime on correct answer / match)
+  // Arcade chime sound effects
   let audioCtx = null;
   function playChime(type) {
     try {
@@ -751,7 +786,7 @@
       stars += 10;
       btn.classList.add('correct');
       playChime('win');
-      speakHebrew(quizList[roundIdx].he);
+      speakHebrew(quizList[roundIdx].tts);
     } else {
       streak = 0;
       btn.classList.add('wrong');
@@ -774,7 +809,7 @@
   }
 
   function speakQuiz() {
-    speakHebrew(quizList[roundIdx].he);
+    speakHebrew(quizList[roundIdx].tts);
   }
 
   /* --- MEMORY MATCH --- */
@@ -788,8 +823,8 @@
     const selected = shuffleArr(pool).slice(0, Math.min(6, pool.length));
     const deck = [];
     selected.forEach((item, idx) => {
-      deck.push({ pairId: idx, type: 'he', text: item.he, heAudio: item.he });
-      deck.push({ pairId: idx, type: 'en', text: item.en, heAudio: item.he });
+      deck.push({ pairId: idx, type: 'he', text: item.he, heAudio: item.tts });
+      deck.push({ pairId: idx, type: 'en', text: item.en, heAudio: item.tts });
     });
     memCards = shuffleArr(deck);
     flippedIndices = [];
@@ -889,7 +924,7 @@
   }
 
   function speakFlip() {
-    speakHebrew(pool[flipIdx].he);
+    speakHebrew(pool[flipIdx].tts);
   }
 
   /* --- SOUND BOARD --- */
@@ -902,7 +937,7 @@
       const btn = document.createElement('button');
       btn.className = 'listen-pill';
       btn.textContent = '🔊 Listen';
-      btn.onclick = () => speakHebrew(item.he);
+      btn.onclick = () => speakHebrew(item.tts);
 
       const tdEn = document.createElement('td');
       tdEn.innerHTML = `<strong>${item.en}</strong>`;
