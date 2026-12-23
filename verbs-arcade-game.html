@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Morah Orna Hebrew Class - Verbs Review Arcade Game!</title>
   <style>
     :root {
@@ -592,33 +593,55 @@
     let speechRate = 1.0;
     let currentAudio = null;
 
-    // Hybrid Israeli Hebrew Audio Engine:
-    // 1. Primary: Google Translate Israeli Hebrew TTS (he-IL) via HTML5 Audio (works on all desktop/mobile browsers even when no local Hebrew voice pack is installed)
-    // 2. Fallback: Native browser speechSynthesis (he-IL / iw-IL) if offline
+    // Web-Safe Israeli Hebrew Audio Engine:
+    // Uses <meta name="referrer" content="no-referrer"> + multiple cloud TTS fallbacks
+    // + native browser speechSynthesis so it works whether hosted on HTTPS (GitHub Pages, Netlify, etc.) or opened locally.
     function speakHebrew(hebrewText) {
       const cleanText = hebrewText.trim();
 
-      // Stop any currently playing audio
       if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
+        try {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        } catch (e) {}
       }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
 
       const encoded = encodeURIComponent(cleanText);
-      const ttsUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=he-IL&client=tw-ob&q=" + encoded;
+      const sources = [
+        "https://translate.google.com/translate_tts?ie=UTF-8&tl=he-IL&client=tw-ob&q=" + encoded,
+        "https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=he&client=gtx&q=" + encoded
+      ];
 
-      const audio = new Audio(ttsUrl);
+      tryPlayAudioSources(sources, 0, cleanText);
+    }
+
+    function tryPlayAudioSources(sources, index, cleanText) {
+      if (index >= sources.length) {
+        fallbackBrowserTTS(cleanText);
+        return;
+      }
+
+      const audio = new Audio();
+      audio.referrerPolicy = "no-referrer";
+      audio.src = sources[index];
       audio.playbackRate = speechRate;
       currentAudio = audio;
 
+      let handled = false;
+      const failOver = function () {
+        if (handled) return;
+        handled = true;
+        tryPlayAudioSources(sources, index + 1, cleanText);
+      };
+
+      audio.onerror = failOver;
+
       const playPromise = audio.play();
       if (playPromise !== undefined) {
-        playPromise.catch(function () {
-          fallbackBrowserTTS(cleanText);
-        });
+        playPromise.catch(failOver);
       }
     }
 
