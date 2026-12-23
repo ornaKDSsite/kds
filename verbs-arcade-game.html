@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morah Orna Hebrew Class - Verbs Review Arcade Game!</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.1);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid #a7f3d0;
+    }
+
+    .speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .speed-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mode-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .mode-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .category-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    .game-panel {
+      display: none;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 32px;
+    }
+
+    .game-panel.active {
+      display: block;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .hebrew-word {
+      font-family: "Times New Roman", "David", "Arial Hebrew", serif;
+      direction: rtl;
+    }
+
+    .quiz-center {
+      text-align: center;
+    }
+
+    .mascot {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    .prompt-label {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .quiz-hebrew {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 10px 0 16px;
+      line-height: 1.2;
+    }
+
+    .audio-btn {
+      background: #eef2ff;
+      color: var(--primary-dark);
+      border: 2px solid #c7d2fe;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .audio-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .next-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      margin: 0 auto;
+    }
+
+    .next-btn.visible {
+      display: inline-block;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .mem-card {
+      height: 110px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    .mem-card.face-down::after {
+      content: "🦉";
+      font-size: 2rem;
+    }
+
+    .mem-card.flipped,
+    .mem-card.matched {
+      background: #f8fafc;
+      color: var(--text);
+      border: 2.5px solid var(--primary);
+    }
+
+    .mem-card.matched {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+      cursor: default;
+    }
+
+    .mem-card .hebrew-word {
+      font-size: 2rem;
+    }
+
+    .mem-card .eng-word {
+      font-size: 1rem;
+    }
+
+    .flashcard-wrapper {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .flashcard {
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      border: 3px solid #c7d2fe;
+      border-radius: 24px;
+      min-height: 250px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .fc-hebrew {
+      font-size: 4.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .fc-pron {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .fc-eng {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .fc-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .fc-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .soundboard-section {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .soundboard-section h2 {
+      text-align: center;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td.heb-cell {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: right;
+    }
+
+    .mini-listen {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-listen:hover {
+      background: #dbeafe;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-hebrew, .fc-hebrew {
+        font-size: 3.2rem;
+      }
+      th, td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+      }
+      td.heb-cell {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎈 רְשִׁימַת פְּעָלִים • Verbs Review 🎈</h1>
+      <p class="subtitle">Morah Orna Hebrew Class • Play, Listen &amp; Win Stars!</p>
+      <div class="controls-bar">
+        <span id="audioStatusBadge" class="badge">🇮🇱 Israeli Hebrew Audio Ready</span>
+        <div class="speed-control">
+          <span>Speed:</span>
+          <button id="speedNormal" class="speed-btn active" onclick="setSpeed(1.0)">Normal</button>
+          <button id="speedSlow" class="speed-btn" onclick="setSpeed(0.7)">Slow 🐢</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mode-tabs">
+      <button class="mode-btn active" onclick="switchMode('quiz', this)">🎯 Star Quiz</button>
+      <button class="mode-btn" onclick="switchMode('memory', this)">🧩 Memory Match</button>
+      <button class="mode-btn" onclick="switchMode('cards', this)">🃏 Flip Cards</button>
+    </div>
+
+    <div class="category-pills">
+      <button class="cat-btn active" onclick="setCategory('ALL', this)">All Verbs (17)</button>
+      <button class="cat-btn" onclick="setCategory('piel', this)">Pi'el Verbs (בניין פיעל - 7)</button>
+      <button class="cat-btn" onclick="setCategory('paal', this)">Pa'al Verbs (בניין פעל - 10)</button>
+    </div>
+
+    <!-- STAR QUIZ -->
+    <section id="panel-quiz" class="game-panel active">
+      <div class="stats-bar">
+        <span id="quizProgress">Round 1 / 10</span>
+        <span>🔥 Streak: <span id="quizStreak">0</span></span>
+        <span>⭐ Stars: <span id="quizStars">0</span></span>
+      </div>
+      <div class="quiz-center">
+        <div id="quizMascot" class="mascot">🦁</div>
+        <p class="prompt-label">Pick the matching English meaning!</p>
+        <div id="quizWord" class="quiz-hebrew hebrew-word">מְדַבֵּר</div>
+        <button class="audio-btn" onclick="speakCurrentQuiz()">🔊 Hear Israeli Hebrew</button>
+        <div id="quizOptions" class="options-grid"></div>
+        <button id="nextQuizBtn" class="next-btn" onclick="nextQuizQuestion()">Next Word 🚀</button>
+      </div>
+    </section>
+
+    <!-- MEMORY MATCH -->
+    <section id="panel-memory" class="game-panel">
+      <div class="stats-bar">
+        <span>Matched: <span id="memMatched">0 / 6</span></span>
+        <span>Moves: <span id="memMoves">0</span></span>
+        <button class="nav-btn" onclick="initMemoryGame()">🔄 New Board</button>
+      </div>
+      <div id="memoryGrid" class="memory-grid"></div>
+    </section>
+
+    <!-- FLIP CARDS -->
+    <section id="panel-cards" class="game-panel">
+      <div class="stats-bar">
+        <span id="fcCounter">1 / 17</span>
+        <span id="fcCategoryLabel">Pi'el Verbs (בניין פיעל)</span>
+      </div>
+      <div class="flashcard-wrapper">
+        <div class="flashcard" onclick="flipCard()">
+          <div id="fcFront">
+            <div id="fcHebrew" class="fc-hebrew hebrew-word">מְדַבֵּר</div>
+            <div class="fc-hint">👆 Tap card to flip!</div>
+          </div>
+          <div id="fcBack" style="display: none;">
+            <div id="fcPron" class="fc-pron">Me-da-ber</div>
+            <div id="fcEng" class="fc-eng">Speaks / Talks</div>
+            <div class="fc-hint">👆 Tap to flip back</div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="nav-btn" onclick="prevCard()">⬅ Back</button>
+          <button class="nav-btn" onclick="speakCard()">🔊 Listen</button>
+          <button class="nav-btn" onclick="shuffleCards()">🔀 Shuffle</button>
+          <button class="nav-btn" onclick="nextCard()">Next ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORD SOUND BOARD -->
+    <section class="soundboard-section">
+      <h2>🌟 Verb Sound Board (<span id="boardCount">All 17</span>) 🌟</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>English</th>
+            <th>Pronunciation</th>
+            <th>Listen</th>
+            <th style="text-align: right;">Hebrew</th>
+          </tr>
+        </thead>
+        <tbody id="soundboardBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const ALL_WORDS = [
+      // Pi'el Verbs (בניין פיעל)
+      { hebrew: "מְדַבֵּר", clean: "מדבר", pronunciation: "Me-da-ber", english: "Speaks / Talks", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְשַׂחֵק", clean: "משחק", pronunciation: "Me-sa-chek", english: "Plays", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְבַשֵּׁל", clean: "מבשל", pronunciation: "Me-va-shel", english: "Cooks", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְטַיֵּל", clean: "מטייל", pronunciation: "Me-ta-yel", english: "Walks / Travels", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְבַקֵּשׁ", clean: "מבקש", pronunciation: "Me-va-kesh", english: "Asks / Requests", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְסַדֵּר", clean: "מסדר", pronunciation: "Me-sa-der", english: "Organizes / Tidies up", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+      { hebrew: "מְחַפֵּשׂ", clean: "מחפש", pronunciation: "Me-cha-pes", english: "Searches / Looks for", category: "piel", catLabel: "Pi'el Verbs (בניין פיעל)" },
+
+      // Pa'al Verbs (בניין פעל)
+      { hebrew: "קוֹנֶה", clean: "קונה", pronunciation: "Ko-neh", english: "Buys", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "יָשֵׁן", clean: "ישן", pronunciation: "Ya-shen", english: "Sleeps", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "שׁוֹמֵעַ", clean: "שומע", pronunciation: "Sho-me-a", english: "Hears / Listens", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "קָם", clean: "קם", pronunciation: "Kam", english: "Gets up / Stands up", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "בָּא", clean: "בא", pronunciation: "Ba", english: "Comes", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "בּוֹכֶה", clean: "בוכה", pronunciation: "Bo-cheh", english: "Cries", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "יוֹרֵד", clean: "יורד", pronunciation: "Yo-red", english: "Goes down / Descends", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "עוֹלֶה", clean: "עולה", pronunciation: "O-leh", english: "Goes up / Ascends", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "לוֹבֵשׁ", clean: "לובש", pronunciation: "Lo-vesh", english: "Wears / Puts on", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" },
+      { hebrew: "גָּר", clean: "גר", pronunciation: "Gar", english: "Lives / Resides", category: "paal", catLabel: "Pa'al Verbs (בניין פעל)" }
+    ];
+
+    let activeCategory = "ALL";
+    let filteredWords = ALL_WORDS.slice();
+    let speechRate = 1.0;
+    let currentAudio = null;
+
+    // Hybrid Israeli Hebrew Audio Engine:
+    // 1. Primary: Google Translate Israeli Hebrew TTS (he-IL) via HTML5 Audio (works on all desktop/mobile browsers even when no local Hebrew voice pack is installed)
+    // 2. Fallback: Native browser speechSynthesis (he-IL / iw-IL) if offline
+    function speakHebrew(hebrewText) {
+      const cleanText = hebrewText.trim();
+
+      // Stop any currently playing audio
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const encoded = encodeURIComponent(cleanText);
+      const ttsUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=he-IL&client=tw-ob&q=" + encoded;
+
+      const audio = new Audio(ttsUrl);
+      audio.playbackRate = speechRate;
+      currentAudio = audio;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(function () {
+          fallbackBrowserTTS(cleanText);
+        });
+      }
+    }
+
+    function fallbackBrowserTTS(text) {
+      if (!("speechSynthesis" in window)) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "he-IL";
+      utterance.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const hebVoice = voices.find(function (v) {
+        const lang = v.lang.toLowerCase();
+        return lang.indexOf("he") !== -1 || lang.indexOf("iw") !== -1;
+      });
+      if (hebVoice) utterance.voice = hebVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = function () {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    function setSpeed(rate) {
+      speechRate = rate;
+      document.getElementById("speedNormal").classList.toggle("active", rate === 1.0);
+      document.getElementById("speedSlow").classList.toggle("active", rate === 0.7);
+    }
+
+    function switchMode(mode, btn) {
+      document.querySelectorAll(".mode-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+
+      document.querySelectorAll(".game-panel").forEach(function (p) {
+        p.classList.remove("active");
+      });
+      document.getElementById("panel-" + mode).classList.add("active");
+
+      if (mode === "memory") initMemoryGame();
+      if (mode === "cards") renderCard();
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+
+      filteredWords = cat === "ALL"
+        ? ALL_WORDS.slice()
+        : ALL_WORDS.filter(function (w) {
+            return w.category === cat;
+          });
+
+      resetQuiz();
+      initMemoryGame();
+      cardDeck = filteredWords.slice();
+      cardIndex = 0;
+      renderCard();
+      renderSoundboard();
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    // ================= STAR QUIZ =================
+    let quizRound = 1;
+    const MAX_ROUNDS = 10;
+    let streak = 0;
+    let stars = 0;
+    let currentQuizWord = null;
+    let quizPool = [];
+
+    function resetQuiz() {
+      quizRound = 1;
+      streak = 0;
+      stars = 0;
+      quizPool = shuffle(filteredWords);
+      updateQuizStats();
+      loadQuizQuestion();
+    }
+
+    function updateQuizStats() {
+      document.getElementById("quizProgress").textContent = "Round " + quizRound + " / " + MAX_ROUNDS;
+      document.getElementById("quizStreak").textContent = streak;
+      document.getElementById("quizStars").textContent = stars;
+    }
+
+    function loadQuizQuestion() {
+      if (quizPool.length === 0) quizPool = shuffle(filteredWords);
+      currentQuizWord = quizPool.pop();
+
+      document.getElementById("quizWord").textContent = currentQuizWord.hebrew;
+      document.getElementById("quizMascot").textContent = "🦁";
+      const nextBtn = document.getElementById("nextQuizBtn");
+      nextBtn.classList.remove("visible");
+
+      const distractors = shuffle(
+        ALL_WORDS.filter(function (w) {
+          return w.english !== currentQuizWord.english;
+        })
+      ).slice(0, 3);
+
+      const choices = shuffle([currentQuizWord].concat(distractors));
+      const container = document.getElementById("quizOptions");
+      container.innerHTML = "";
+
+      choices.forEach(function (choice) {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = choice.english;
+        btn.onclick = function () {
+          handleQuizAnswer(btn, choice);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(btn, choice) {
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(function (b) {
+        b.disabled = true;
+      });
+
+      if (choice.english === currentQuizWord.english) {
+        btn.classList.add("correct");
+        streak++;
+        stars += 10;
+        document.getElementById("quizMascot").textContent = "🎉";
+        speakHebrew(currentQuizWord.hebrew);
+      } else {
+        btn.classList.add("wrong");
+        streak = 0;
+        document.getElementById("quizMascot").textContent = "🤔";
+        allBtns.forEach(function (b) {
+          if (b.textContent === currentQuizWord.english) b.classList.add("correct");
+        });
+      }
+
+      updateQuizStats();
+      const nextBtn = document.getElementById("nextQuizBtn");
+      nextBtn.textContent = quizRound >= MAX_ROUNDS ? "Play Again 🔄" : "Next Word 🚀";
+      nextBtn.classList.add("visible");
+    }
+
+    function nextQuizQuestion() {
+      if (quizRound >= MAX_ROUNDS) {
+        resetQuiz();
+      } else {
+        quizRound++;
+        updateQuizStats();
+        loadQuizQuestion();
+      }
+    }
+
+    function speakCurrentQuiz() {
+      if (currentQuizWord) speakHebrew(currentQuizWord.hebrew);
+    }
+
+    // ================= MEMORY MATCH =================
+    let memFlipped = [];
+    let memMatchedCount = 0;
+    let memMoves = 0;
+    let memLock = false;
+
+    function initMemoryGame() {
+      const pairCount = Math.min(6, filteredWords.length);
+      const selected = shuffle(filteredWords).slice(0, pairCount);
+      let cards = [];
+
+      selected.forEach(function (item, idx) {
+        cards.push({ id: idx, type: "heb", text: item.hebrew, speak: item.hebrew });
+        cards.push({ id: idx, type: "eng", text: item.english, speak: item.hebrew });
+      });
+
+      cards = shuffle(cards);
+      memFlipped = [];
+      memMatchedCount = 0;
+      memMoves = 0;
+      memLock = false;
+
+      document.getElementById("memMatched").textContent = "0 / " + pairCount;
+      document.getElementById("memMoves").textContent = "0";
+
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+
+      cards.forEach(function (card) {
+        const el = document.createElement("div");
+        el.className = "mem-card face-down";
+        el.dataset.id = card.id;
+        el.dataset.type = card.type;
+        el.dataset.text = card.text;
+        el.dataset.speak = card.speak;
+        el.onclick = function () {
+          flipMemoryCard(el, pairCount);
+        };
+        grid.appendChild(el);
+      });
+    }
+
+    function flipMemoryCard(el, totalPairs) {
+      if (memLock || el.classList.contains("flipped") || el.classList.contains("matched")) return;
+
+      el.classList.remove("face-down");
+      el.classList.add("flipped");
+      const span = document.createElement("span");
+      span.className = el.dataset.type === "heb" ? "hebrew-word" : "eng-word";
+      span.textContent = el.dataset.text;
+      el.appendChild(span);
+
+      if (el.dataset.type === "heb") speakHebrew(el.dataset.speak);
+
+      memFlipped.push(el);
+
+      if (memFlipped.length === 2) {
+        memMoves++;
+        document.getElementById("memMoves").textContent = memMoves;
+        const c1 = memFlipped[0];
+        const c2 = memFlipped[1];
+
+        if (c1.dataset.id === c2.dataset.id && c1.dataset.type !== c2.dataset.type) {
+          c1.classList.add("matched");
+          c2.classList.add("matched");
+          memMatchedCount++;
+          document.getElementById("memMatched").textContent = memMatchedCount + " / " + totalPairs;
+          memFlipped = [];
+        } else {
+          memLock = true;
+          setTimeout(function () {
+            [c1, c2].forEach(function (c) {
+              c.classList.remove("flipped");
+              c.classList.add("face-down");
+              c.innerHTML = "";
+            });
+            memFlipped = [];
+            memLock = false;
+          }, 900);
+        }
+      }
+    }
+
+    // ================= FLIP CARDS =================
+    let cardDeck = ALL_WORDS.slice();
+    let cardIndex = 0;
+    let isFlipped = false;
+
+    function renderCard() {
+      if (cardDeck.length === 0) return;
+      const item = cardDeck[cardIndex];
+      isFlipped = false;
+
+      document.getElementById("fcFront").style.display = "block";
+      document.getElementById("fcBack").style.display = "none";
+      document.getElementById("fcHebrew").textContent = item.hebrew;
+      document.getElementById("fcPron").textContent = item.pronunciation;
+      document.getElementById("fcEng").textContent = item.english;
+      document.getElementById("fcCounter").textContent = (cardIndex + 1) + " / " + cardDeck.length;
+      document.getElementById("fcCategoryLabel").textContent = item.catLabel;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("fcFront").style.display = isFlipped ? "none" : "block";
+      document.getElementById("fcBack").style.display = isFlipped ? "block" : "none";
+      if (isFlipped) speakCard();
+    }
+
+    function nextCard() {
+      cardIndex = (cardIndex + 1) % cardDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length;
+      renderCard();
+    }
+
+    function shuffleCards() {
+      cardDeck = shuffle(cardDeck);
+      cardIndex = 0;
+      renderCard();
+    }
+
+    function speakCard() {
+      if (cardDeck[cardIndex]) speakHebrew(cardDeck[cardIndex].hebrew);
+    }
+
+    // ================= SOUND BOARD =================
+    function renderSoundboard() {
+      const tbody = document.getElementById("soundboardBody");
+      document.getElementById("boardCount").textContent =
+        activeCategory === "ALL" ? "All " + filteredWords.length : filteredWords.length + " Verbs";
+
+      tbody.innerHTML = "";
+      filteredWords.forEach(function (item) {
+        const tr = document.createElement("tr");
+
+        const tdEng = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = item.english;
+        tdEng.appendChild(strong);
+
+        const tdPron = document.createElement("td");
+        tdPron.textContent = item.pronunciation;
+
+        const tdListen = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.className = "mini-listen";
+        btn.textContent = "🔊 Listen";
+        btn.onclick = function () {
+          speakHebrew(item.hebrew);
+        };
+        tdListen.appendChild(btn);
+
+        const tdHeb = document.createElement("td");
+        tdHeb.className = "heb-cell hebrew-word";
+        tdHeb.textContent = item.hebrew;
+
+        tr.appendChild(tdEng);
+        tr.appendChild(tdPron);
+        tr.appendChild(tdListen);
+        tr.appendChild(tdHeb);
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Initialize everything on page load
+    resetQuiz();
+    initMemoryGame();
+    renderCard();
+    renderSoundboard();
+  </script>
+</body>
+</html>
